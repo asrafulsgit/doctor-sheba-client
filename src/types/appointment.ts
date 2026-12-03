@@ -7,7 +7,15 @@ export type AppointmentStatus =
   | "SCHEDULED"
   | "INPROGRESS"
   | "COMPLETED"
-  | "CANCELED";
+  | "CANCELED"
+  | "MISSED";
+
+export type AttendanceStatus =
+  | "NOT_STARTED"
+  | "BOTH_PRESENT"
+  | "DOCTOR_ABSENT"
+  | "PATIENT_ABSENT"
+  | "BOTH_ABSENT";
 
 export interface IAppointment {
   id: string;
@@ -20,6 +28,7 @@ export interface IAppointment {
   videoCallingLink?: string;
   videoCallingStatus?: string;
   status: AppointmentStatus;
+  attendanceStatus: AttendanceStatus;
   paymentStatus: PaymentStatus;
   schedule: ISchedule;
   payments: Payment[];

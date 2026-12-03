@@ -8,10 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
 import { StatusBadge } from "@/components/ui/badge";
-
-import { AppointmentStatus, IAppointment } from "@/types/appointment";
 import AppointmentActionMenu from "./AppointmentActionMenu";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -29,11 +26,11 @@ const headers = [
   "DATE/TIME",
   "PAYMENT STATUS",
   "STATUS",
-  "ACTION",
+  "ATTENDANCE"
 ];
 
 const AppointmentTable = () => {
-  const { getQuery, getAllQueries } = useQueryManager();
+  const { getAllQueries } = useQueryManager();
 
   const allQueries: AppointmentFilters = getAllQueries();
   const { data, isLoading, isError, error } = useMyAppointments({
@@ -50,7 +47,9 @@ const AppointmentTable = () => {
   if (isError || !appointments.length) {
     return (
       <EmptyState
-        title={isError ? "Unable to load appointments" : "No appointments found"}
+        title={
+          isError ? "Unable to load appointments" : "No appointments found"
+        }
         description={
           isError
             ? error.message
@@ -74,6 +73,11 @@ const AppointmentTable = () => {
                 {h}
               </TableHead>
             ))}
+              <TableHead
+                className="uppercase text-xs text-right text-muted-foreground px-4"
+              >
+                ACTION
+              </TableHead>
           </TableRow>
         </TableHeader>
 
@@ -127,6 +131,10 @@ const AppointmentTable = () => {
 
               <TableCell>
                 <StatusBadge status={app.status} />
+              </TableCell>
+
+              <TableCell>
+                <StatusBadge status={app.attendanceStatus} />
               </TableCell>
 
               <TableCell className="text-center">

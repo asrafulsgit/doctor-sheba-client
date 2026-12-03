@@ -1,10 +1,10 @@
-import * as React from "react"
-import { cva, type VariantProps } from "class-variance-authority"
-import { Slot } from "radix-ui"
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { Slot } from "radix-ui";
 
-import { cn } from "@/lib/utils"
-import { PaymentStatus, RefundStatus } from "@/types/payment"
-import { AppointmentStatus } from "@/types/appointment"
+import { cn } from "@/lib/utils";
+import { PaymentStatus, RefundStatus } from "@/types/payment";
+import { AppointmentStatus, AttendanceStatus } from "@/types/appointment";
 
 const badgeVariants = cva(
   "group/badge inline-flex h-5 w-fit shrink-0 items-center justify-center gap-1 overflow-hidden rounded-4xl border border-transparent px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-all focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 [&>svg]:pointer-events-none [&>svg]:size-3!",
@@ -26,8 +26,8 @@ const badgeVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
-)
+  },
+);
 
 function Badge({
   className,
@@ -36,7 +36,7 @@ function Badge({
   ...props
 }: React.ComponentProps<"span"> &
   VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
-  const Comp = asChild ? Slot.Root : "span"
+  const Comp = asChild ? Slot.Root : "span";
 
   return (
     <Comp
@@ -45,14 +45,14 @@ function Badge({
       className={cn(badgeVariants({ variant }), className)}
       {...props}
     />
-  )
+  );
 }
-
 
 type Status =
   | AppointmentStatus
   | PaymentStatus
   | RefundStatus
+  | AttendanceStatus
   | "ACTIVE"
   | "BLOCKED"
   | "DELETED";
@@ -63,7 +63,13 @@ const styles: Record<Status, string> = {
   INPROGRESS: "bg-warning-soft text-warning-foreground",
   COMPLETED: "bg-success-soft text-success-one",
   CANCELED: "bg-destructive-soft text-destructive",
-
+  MISSED: "bg-destructive-soft text-destructive",
+  // Attendance
+  NOT_STARTED: "bg-info-soft text-info-one",
+  BOTH_PRESENT: "bg-success-soft text-success-one",
+  DOCTOR_ABSENT: "bg-destructive-soft text-destructive",
+  PATIENT_ABSENT: "bg-destructive-soft text-destructive",
+  BOTH_ABSENT: "bg-destructive-soft text-destructive",
   // Payment
   PAID: "bg-success-soft text-success-one",
   UNPAID: "bg-warning-soft text-warning-foreground",
@@ -89,6 +95,14 @@ const labels: Record<Status, string> = {
   INPROGRESS: "In progress",
   COMPLETED: "Completed",
   CANCELED: "Cancelled",
+  MISSED: "Missed",
+
+  // Attendance
+  NOT_STARTED: "Not started",
+  BOTH_PRESENT: "Both present",
+  DOCTOR_ABSENT: "Doctor absent",
+  PATIENT_ABSENT: "Patient absent",
+  BOTH_ABSENT: "Both absent",
 
   // Payment
   PAID: "Paid",
@@ -109,7 +123,13 @@ const labels: Record<Status, string> = {
   DELETED: "Deleted",
 };
 
-function StatusBadge({ status, className }: { status: Status; className?: string }) {
+function StatusBadge({
+  status,
+  className,
+}: {
+  status: Status;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
@@ -123,4 +143,4 @@ function StatusBadge({ status, className }: { status: Status; className?: string
   );
 }
 
-export { Badge, badgeVariants,StatusBadge }
+export { Badge, badgeVariants, StatusBadge };

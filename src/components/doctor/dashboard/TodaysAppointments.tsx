@@ -1,16 +1,79 @@
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getDate } from "@/helpers/getDate";
+import { useJoinAppointment } from "@/lib/hooks/useAppointment";
 import { IAppointment } from "@/types/appointment";
 import { format } from "date-fns";
 import { ClipboardList, Clock, Video } from "lucide-react";
 import Link from "next/link";
+import { toast } from "sonner";
 
 const TodaysAppointments = ({
   appointments,
 }: {
   appointments: IAppointment[];
 }) => {
+  const { mutate: joinAppointment, isPending } = useJoinAppointment();
+
+  const handleJoinAppointment = (appointment: IAppointment) => {
+    const now = new Date();
+    const startTime = new Date(appointment.schedule.startDateTime);
+
+    const deadline = new Date(startTime.getTime() + 15 * 60 * 1000);
+
+    const formattedStartTime = format(
+      startTime,
+      "dd MMM yyyy, hh:mm a",
+    );
+
+    const formattedDeadline = format(
+      deadline,
+      "dd MMM yyyy, hh:mm a",
+    );
+
+    if (now < startTime) {
+      toast.error(
+        `The appointment joining window will start at ${formattedStartTime}. Please try again at the scheduled time.`,
+      );
+      return;
+    }
+
+    if (now >= deadline) {
+      toast.error(
+        `The appointment joining window expired at ${formattedDeadline}.`,
+      );
+      return;
+    }
+
+    const meetingWindow = window.open("about:blank", "_blank");
+
+    if (!meetingWindow) {
+      toast.error("Please allow popups to join your consultation.");
+      return;
+    }
+
+    joinAppointment(appointment.id, {
+      onSuccess: ({ data }) => {
+        const link = data?.meetingLink;
+
+        if (!link) {
+          meetingWindow.close();
+          toast.error("Meeting link is not available yet.");
+          return;
+        }
+
+        meetingWindow.location.href = link;
+        toast.success("Joining your consultation...");
+      },
+
+      onError: (error: Error) => {
+        meetingWindow.close();
+        toast.error(
+          error?.message || "Failed to join consultation.",
+        );
+      },
+    });
+  };
   return appointments?.length > 0 ? (
     <ol className="mt-4 space-y-3">
       {appointments?.map((a) => (
@@ -49,14 +112,19 @@ const TodaysAppointments = ({
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            { a.status === "SCHEDULED" && a.videoCallingLink ?  (
-              <Link href={a.videoCallingLink} target="_blank">
-                <Button size="sm" variant="default">
-                  <ClipboardList className="h-4 w-4" />
-                  Open
+            {a.status === "SCHEDULED" &&
+              a.videoCallingId &&
+              a.videoCallingLink && (
+                <Button
+                  size="sm"
+                  variant="default"
+                  disabled={isPending}
+                  onClick={() => handleJoinAppointment(a)}
+                >
+                  <Video className="h-4 w-4" />
+                  {isPending ? "Joining..." : "Join"}
                 </Button>
-              </Link>
-            ) : <></>}
+              )}
           </div>
         </li>
       ))}

@@ -20,7 +20,7 @@ import { useMyAppointments } from "@/lib/hooks/useAppointment";
 import RowSkeleton from "@/components/shared/SkeletonSet";
 import { EmptyState } from "@/components/shared/PageState";
 
-const headers = [" ", "Doctor", "Date/Time", "Fee", "Status"];
+const headers = [" ", "Doctor", "Date/Time", "Fee", "Status","Attendance"];
 
 const AppointmentTable = () => {
   const { getAllQueries } = useQueryManager();
@@ -113,6 +113,10 @@ const AppointmentTable = () => {
 
               <TableCell>
                 <StatusBadge status={app.status} />
+              </TableCell>
+
+                <TableCell>
+                <StatusBadge status={app.attendanceStatus} />
               </TableCell>
 
               <TableCell className="text-right">

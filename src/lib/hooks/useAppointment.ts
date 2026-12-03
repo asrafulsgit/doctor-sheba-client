@@ -80,3 +80,20 @@ export function useAdminAppointments(filters: AppointmentFilters = {}) {
     staleTime: 1000 * 60 * 5,
   });
 }
+
+interface JoinAppointmentResponse {
+  meetingLink: string;
+}
+
+export function useJoinAppointment() {
+  return useMutation({
+    mutationFn: async (appointmentId: string) => {
+      return api<ApiResponse<JoinAppointmentResponse>>(
+        `/appointment/${appointmentId}/join`,
+        {
+          method: "POST",
+        },
+      );
+    },
+  });
+}
