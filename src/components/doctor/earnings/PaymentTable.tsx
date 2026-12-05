@@ -10,30 +10,49 @@ import {
 import { IPatient } from "@/types/patient";
 import { Payment, PaymentStatus } from "@/types/payment";
 import { format } from "date-fns";
+import { EmptyState } from "@/components/shared/PageState";
+import RowSkeleton from "@/components/shared/SkeletonSet";
 
 const headers = [
   "Date",
   "Patient",
-  "Method",
   "Transaction ID",
+  "Method",
   "Status",
   "Amount",
 ];
 
-type PaymentProp = {
-  status: PaymentStatus;
-  appointmentId: string;
-  id: string;
-  createdAt: string;
-  updatedAt: string;
-  transactionId: string;
-  amount: number;
-  appointment: {
-    patient: IPatient;
-  };
-  paymentGatewayData: Record<string, any>;
-};
-const PaymentTable = ({ payments }: { payments: PaymentProp[] }) => {
+const PaymentTable = ({
+  payments,
+  isLoading,
+  isError,
+  error,
+}: {
+  payments: Payment[];
+  isLoading: boolean;
+  isError: boolean;
+  error: Error | null;
+}) => {
+  if (isLoading) {
+    return (
+      <div className="mt-2">
+        <RowSkeleton />
+      </div>
+    );
+  }
+  if (!payments.length || isError) {
+    return (
+      <EmptyState
+        title="Nothing here yet"
+        description={
+          isError
+            ? error?.message
+            : "When you have payments, they'll show up here."
+        }
+        className="mt-2"
+      />
+    );
+  }
   return (
     <div className="mt-2 overflow-hidden rounded-lg border">
       <Table>
@@ -60,7 +79,7 @@ const PaymentTable = ({ payments }: { payments: PaymentProp[] }) => {
                 {payment.appointment.patient.name}
               </TableCell>
               <TableCell className="text-muted-foreground">
-                {payment.transactionId.slice(0,12)}
+                {payment.transactionId.slice(0, 12)}
               </TableCell>
               <TableCell className="font-mono text-xs text-muted-foreground">
                 {payment.paymentGatewayData?.method[0]}

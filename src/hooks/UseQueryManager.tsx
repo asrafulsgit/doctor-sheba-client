@@ -1,33 +1,43 @@
 "use client";
 
+import { useCallback, useMemo } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 
 function useQueryManager() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const params = new URLSearchParams(searchParams.toString());
 
-  const getQuery = (key: string) => {
-    return params.get(key);
-  };
+  const getQuery = useCallback(
+    (key: string) => searchParams.get(key),
+    [searchParams]
+  );
 
-  const getAllQueries = () => {
-    return Object.fromEntries(params.entries());
-  };
+  const getAllQueries = useCallback(
+    () => Object.fromEntries(searchParams.entries()),
+    [searchParams]
+  );
 
-  const setQuery = (key: string, value?: string) => {
-    if (!value) {
-      params.delete(key);
-    } else {
-      params.set(key, value);
-    }
+  const setQuery = useCallback(
+    (key: string, value?: string) => {
+      const params = new URLSearchParams(searchParams.toString());
+      if (!value) params.delete(key);
+      else params.set(key, value);
 
-    router.push(`${pathname}?${params.toString()}`);
-  };
-  const clearQuery = () => {
-    router.replace(pathname);
-  };
-  return { setQuery, getQuery,getAllQueries, clearQuery };
+      const qs = params.toString();
+      router.push(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    },
+    [router, pathname, searchParams]
+  );
+
+  const clearQuery = useCallback(() => {
+    router.replace(pathname, { scroll: false });
+  }, [router, pathname]);
+
+  return useMemo(
+    () => ({ setQuery, getQuery, getAllQueries, clearQuery }),
+    [setQuery, getQuery, getAllQueries, clearQuery]
+  );
 }
+
 export default useQueryManager;

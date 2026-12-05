@@ -77,30 +77,53 @@ export type MyEarnings = {
     label: string;
     value: number;
   }[];
-  payments: {
-    status: PaymentStatus;
-    appointmentId: string;
-    id: string;
-    createdAt: string;
-    updatedAt: string;
-    transactionId: string;
-    amount: number;
-    appointment: {
-      patient: IPatient;
-    };
-    paymentGatewayData: Record<string, any>;
-  }[];
+  payments: Payment[];
 };
 
 export type RefundStatus = "PENDING" | "PROCESSING" | "SUCCEEDED" | "FAILED";
-export interface IRefund{
-    status: RefundStatus;
-    id: string;
-    createdAt: string;
-    updatedAt: string;
-    amount: number;
-    paymentId: string;
-    stripeRefundId?: string ;
-    reason?: string ;
-    failureReason?: string ;
+
+export interface IRefund {
+  id: string;
+  status: RefundStatus;
+  amount: number;
+  paymentId: string;
+  stripeRefundId?: string;
+  reason?: string;
+  failureReason?: string;
+  createdAt: string;
+  updatedAt: string;
 }
+
+export type PaymentReviewStatus =
+  | "PENDING"
+  | "REFUND_APPROVED"
+  | "REFUND_REJECTED";
+
+export type IPaymentReview = {
+  id: string;
+  paymentId: string;
+  reason: string;
+  status: PaymentReviewStatus;
+  adminNote?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  createdAt: string;
+  updatedAt: string;
+
+  payment: {
+    appointment: {
+      patient: {
+        id: string;
+        email: string;
+        name: string;
+      };
+      doctor: {
+        id: string;
+        email: string;
+        name: string;
+      };
+    };
+    transactionId: string;
+    amount: number;
+  };
+};

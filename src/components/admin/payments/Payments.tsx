@@ -1,20 +1,82 @@
 "use client";
-import { Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import DashboardHeader from "@/components/shared/DashboardHeader";
 import Stats from "./Stats";
 import useQueryManager from "@/hooks/UseQueryManager";
-import { PaymentFilters } from "@/lib/query/query-keys";
-import { useGetRefunds, usePayments } from "@/lib/hooks/usePayment";
-import EarningsSkeleton from "@/components/doctor/earnings/EarningsSkeleton";
+import { PaymentFilters, PaymentReviewFilters } from "@/lib/query/query-keys";
+import {
+  useGetPaymentReviews,
+  useGetRefunds,
+  usePayments,
+} from "@/lib/hooks/usePayment";
 import PaymentTable from "./PaymentTable";
 import PaymentsFilter from "./PaymentsFilter";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { EmptyState } from "@/components/shared/PageState";
 import RowSkeleton from "@/components/shared/SkeletonSet";
 import RefundTable from "@/components/patient/payments/RefundTable";
-
+import PaymentReviewTable from "./PaymentReviewTable";
+import PaymentReviewFilter from "./PaymentReviewFilter";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+type TabValue = "payments" | "refunds" | "reviews";
 const AdminPayments = () => {
+  const searchParams = useSearchParams();
+  const { clearQuery } = useQueryManager();
+  const [activeTab, setActiveTab] = useState<TabValue>("payments");
+  const [pendingTab, setPendingTab] = useState<TabValue | null>(null);
+
+  const queryString = searchParams.toString();
+
+  useEffect(() => {
+    if (pendingTab && !queryString) {
+      setActiveTab(pendingTab);
+      setPendingTab(null);
+    }
+  }, [pendingTab, queryString]);
+
+  const handleTabChange = (value: string) => {
+    const next = value as TabValue;
+    if (next === activeTab) return;
+
+    if (!queryString) {
+      setActiveTab(next);
+      return;
+    }
+
+    setPendingTab(next);
+    clearQuery();
+  };
+
+  return (
+    <>
+      <DashboardHeader
+        title="Payments"
+        description="All transactions across the platform."
+      />
+      <Tabs value={activeTab} onValueChange={handleTabChange}>
+        <TabsList>
+          <TabsTrigger value="payments">Payments</TabsTrigger>
+          <TabsTrigger value="refunds">Refunds</TabsTrigger>
+          <TabsTrigger value="reviews">Payment Reviews</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="payments">
+          <PaymentsContent />
+        </TabsContent>
+
+        <TabsContent value="refunds">
+          <AdminRefundContent />
+        </TabsContent>
+
+        <TabsContent value="reviews">
+          <AdminPaymentReviewContent />
+        </TabsContent>
+      </Tabs>
+    </>
+  );
+};
+
+function PaymentsContent() {
   const { getAllQueries } = useQueryManager();
   const allQueries: PaymentFilters = getAllQueries();
   const { data, isLoading, isError, error } = usePayments(allQueries);
@@ -25,43 +87,24 @@ const AdminPayments = () => {
     unPaidAmount: statsData?.unPaidAmount ?? 0,
     currentMonthPaidAmount: statsData?.currentMonthPaidAmount ?? 0,
   };
-  if (isLoading) {
-    return <EarningsSkeleton />;
-  }
 
   return (
     <>
-      <DashboardHeader
-        title="Payments"
-        description="All transactions across the platform."
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Stats stats={stats} />
+      </div>
+
+      <PaymentsFilter />
+
+      <PaymentTable
+        payments={payments ?? []}
+        isLoading={isLoading}
+        error={error}
+        isError={isError}
       />
-      <Tabs defaultValue="payments">
-        <TabsList>
-          <TabsTrigger value="payments">Payments</TabsTrigger>
-          <TabsTrigger value="refunds">Refunds</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="payments">
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Stats stats={stats} />
-          </div>
-
-          <PaymentsFilter />
-
-          <PaymentTable
-            payments={payments ?? []}
-            error={error}
-            isError={isError}
-          />
-        </TabsContent>
-
-        <TabsContent value="refunds">
-          <AdminRefundContent />
-        </TabsContent>
-      </Tabs>
     </>
   );
-};
+}
 
 function AdminRefundContent() {
   const { data, isLoading, isError, error } = useGetRefunds({});
@@ -80,7 +123,9 @@ function AdminRefundContent() {
       <EmptyState
         title={isError ? "Unable to load refunds" : "No refunds found"}
         description={
-          isError ? error.message : "When you have refunds, they'll show up here."
+          isError
+            ? error.message
+            : "When you have refunds, they'll show up here."
         }
         className="mt-2"
       />
@@ -88,6 +133,26 @@ function AdminRefundContent() {
   }
 
   return <RefundTable refunds={refunds} />;
+}
+
+function AdminPaymentReviewContent() {
+  const { getAllQueries } = useQueryManager();
+  const allQueries: PaymentReviewFilters = getAllQueries();
+  const { data, isLoading, isError, error } = useGetPaymentReviews(allQueries);
+
+  const reviews = data?.data;
+
+  return (
+    <>
+      <PaymentReviewFilter />
+      <PaymentReviewTable
+        reviews={reviews ?? []}
+        isLoading={isLoading}
+        isError={isError}
+        error={error}
+      />
+    </>
+  );
 }
 
 export default AdminPayments;

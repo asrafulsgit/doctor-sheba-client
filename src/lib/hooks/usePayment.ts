@@ -1,8 +1,20 @@
-import { useMutation, useQuery } from "@tanstack/react-query";
-import { PaymentFilters, queryKeys, RefundFilters } from "../query/query-keys";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  PaymentFilters,
+  PaymentReviewFilters,
+  queryKeys,
+  RefundFilters,
+} from "../query/query-keys";
 import { api } from "../api/api-client";
 import { ApiResponse } from "@/types/api-response";
-import { AllPayment, IPayment, IRefund, MyEarnings } from "@/types/payment";
+import {
+  AllPayment,
+  IPayment,
+  IPaymentReview,
+  IRefund,
+  MyEarnings,
+  PaymentReviewStatus,
+} from "@/types/payment";
 
 export function usePatientPayments(filters: PaymentFilters) {
   return useQuery({
@@ -48,15 +60,49 @@ export function useGetRefunds(filters: RefundFilters) {
   });
 }
 
+export function useGetPaymentReviews(filters: PaymentReviewFilters) {
+  return useQuery({
+    queryKey: queryKeys.payments.paymentReviews(filters),
+    queryFn: () =>
+      api<ApiResponse<IPaymentReview[]>>("/payment/reviews", {
+        params: filters,
+      }),
+    staleTime: 1000 * 60 * 5,
+  });
+}
+
+type UpdatePaymentReview = {
+  decision: PaymentReviewStatus;
+  adminNote?: string;
+};
+
+export const useUpdatePaymentReview = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({
+      id,
+      ...input
+    }: UpdatePaymentReview & { id: string }) => {
+      return api<ApiResponse<null>>(`/payment/review/${id}`, {
+        method: "PATCH",
+        body: JSON.stringify(input),
+      });
+    },
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.payments.all,
+      });
+    },
+  });
+};
+
 export function useDownloadPaymentInvoice() {
   return useMutation({
     mutationFn: async (paymentId: string) => {
-      const response = await api<Blob>(
-        `/payment/${paymentId}/invoice`,
-        {
-          responseType: "blob",
-        },
-      );
+      const response = await api<Blob>(`/payment/${paymentId}/invoice`, {
+        responseType: "blob",
+      });
 
       return {
         blob: response,

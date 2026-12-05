@@ -3,7 +3,11 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 
 import { cn } from "@/lib/utils";
-import { PaymentStatus, RefundStatus } from "@/types/payment";
+import {
+  PaymentReviewStatus,
+  PaymentStatus,
+  RefundStatus,
+} from "@/types/payment";
 import { AppointmentStatus, AttendanceStatus } from "@/types/appointment";
 
 const badgeVariants = cva(
@@ -53,6 +57,7 @@ type Status =
   | PaymentStatus
   | RefundStatus
   | AttendanceStatus
+  | PaymentReviewStatus
   | "ACTIVE"
   | "BLOCKED"
   | "DELETED";
@@ -79,6 +84,8 @@ const styles: Record<Status, string> = {
   REFUND_PENDING: "bg-warning-soft text-warning-foreground",
   REFUNDED: "bg-success-soft text-success-one",
   REFUND_FAILED: "bg-destructive-soft text-destructive",
+  REFUND_APPROVED: "bg-success-soft text-success",
+  REFUND_REJECTED: "bg-destructive/10 text-destructive",
 
   // Other
   PENDING: "bg-warning-soft text-warning-foreground",
@@ -108,6 +115,8 @@ const labels: Record<Status, string> = {
   PAID: "Paid",
   UNPAID: "Unpaid",
   FAILED: "Failed",
+  REFUND_APPROVED: "Refund Approved",
+  REFUND_REJECTED: "Refund Rejected",
 
   // Refund
   REFUND_PENDING: "Refund pending",

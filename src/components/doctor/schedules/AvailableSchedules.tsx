@@ -48,16 +48,18 @@ const AvailableSchedules = () => {
       },
     );
   };
-   
+
   if (isLoading) return <SchedulesSkeleton />;
-  if (isError)
+  if (isError || !formattedSchedules.length)
     return (
       <EmptyState
-        title="Someting went wrong"
-        description={error.message ? error.message : "No scheduled slots found"}
+        title={
+          isError ? "Someting went wrong" : "No published slots from admin yet."
+        }
+        description={isError ? error?.message : "No scheduled slots found"}
       />
     );
-  return formattedSchedules.length ? (
+  return (
     <div>
       <div className="grid gap-2 sm:gap-3 grid-cols-2  sm:grid-cols-3 lg:grid-cols-4">
         {formattedSchedules.map(({ date, schedules }) => {
@@ -71,7 +73,7 @@ const AvailableSchedules = () => {
               <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 sm:gap-2">
                   <CalendarDays className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-primary" />
-                  <p className="text-sm sm:text-base font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-foreground">
                     {format(date, "EEE, d MMMM yyyy")}
                   </p>
                 </div>
@@ -116,10 +118,6 @@ const AvailableSchedules = () => {
           {isPending ? "Creating..." : "Create schedules"}
         </Button>
       </div>
-    </div>
-  ) : (
-    <div className="rounded-2xl border border-border bg-card p-6 text-sm text-muted-foreground shadow-soft">
-      No published slots from admin yet.
     </div>
   );
 };

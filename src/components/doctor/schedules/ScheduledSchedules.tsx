@@ -79,7 +79,7 @@ const ScheduledSchedules = () => {
               <header className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-1 sm:gap-2">
                   <CalendarDays className="h-3.5 sm:h-4 w-3.5 sm:w-4 text-primary" />
-                  <p className="text-sm sm:text-base font-semibold text-foreground">
+                  <p className="text-sm font-semibold text-foreground">
                     {format(date, "EEE, d MMMM yyyy")}
                   </p>
                 </div>

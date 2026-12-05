@@ -36,7 +36,7 @@ const AdminAdmins = () => {
           toast.success("Admin invited");
           setCreateOpen(false);
         },
-        onError: (err: Error) =>
+        onError: (err: any) =>
           toast.error(err.message || "Unable to invite admin"),
       });
     },

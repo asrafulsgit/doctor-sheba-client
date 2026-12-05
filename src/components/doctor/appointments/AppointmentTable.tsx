@@ -21,12 +21,10 @@ import { EmptyState } from "@/components/shared/PageState";
 
 const headers = [
   " ",
-  "NAME",
-  "EMAIL",
+  "PATIENT",
   "DATE/TIME",
-  "PAYMENT STATUS",
   "STATUS",
-  "ATTENDANCE"
+  "ATTENDANCE",
 ];
 
 const AppointmentTable = () => {
@@ -73,11 +71,9 @@ const AppointmentTable = () => {
                 {h}
               </TableHead>
             ))}
-              <TableHead
-                className="uppercase text-xs text-right text-muted-foreground px-4"
-              >
-                ACTION
-              </TableHead>
+            <TableHead className="uppercase text-xs text-right text-muted-foreground px-4">
+              ACTION
+            </TableHead>
           </TableRow>
         </TableHeader>
 
@@ -100,15 +96,18 @@ const AppointmentTable = () => {
                 </div>
               </TableCell>
               <TableCell>
-                <Link
-                  href={`/doctor/patients/${app.patient.id}`}
-                  className="font-medium text-foreground hover:text-primary hover:underline"
-                >
-                  {app.patient.name}
-                </Link>
-              </TableCell>
-              <TableCell>
-                <p className="text-foreground">{app.patient.email}</p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    href={`/doctor/patients/${app.patient.id}`}
+                    className="font-medium text-foreground hover:text-primary hover:underline"
+                  >
+                    {app.patient.name}
+                  </Link>
+                  <StatusBadge status={app.paymentStatus} />
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {app.patient.email}
+                </p>
               </TableCell>
               <TableCell>
                 <p>
@@ -123,10 +122,6 @@ const AppointmentTable = () => {
                     {format(new Date(app.schedule.endDateTime), "hh:mm a")}
                   </span>
                 </p>
-              </TableCell>
-
-              <TableCell>
-                <StatusBadge status={app.paymentStatus} />
               </TableCell>
 
               <TableCell>

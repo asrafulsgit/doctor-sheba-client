@@ -1,4 +1,5 @@
 import { EmptyState } from "@/components/shared/PageState";
+import RowSkeleton from "@/components/shared/SkeletonSet";
 import { StatusBadge } from "@/components/ui/badge";
 import {
   Table,
@@ -17,13 +18,22 @@ import { memo } from "react";
 const headers = ["Txn ID", "Patient", "Doctor", "Date", "Method", "Status"];
 const PaymentTable = ({
   payments,
+  isLoading,
   isError,
   error,
 }: {
   payments: Payment[];
+  isLoading: boolean;
   isError: boolean;
   error: Error | null;
 }) => {
+  if (isLoading) {
+    return (
+      <div className="mt-2">
+        <RowSkeleton />
+      </div>
+    );
+  }
   if (isError || payments?.length === 0) {
     return (
       <EmptyState

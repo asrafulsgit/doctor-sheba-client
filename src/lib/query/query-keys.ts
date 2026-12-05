@@ -1,7 +1,7 @@
 import { AppointmentStatus } from "@/types/appointment";
 import { IDoctorFilter } from "@/types/doctors";
 import { IHealthTipFilter } from "@/types/health-tips";
-import { PaymentStatus, RefundStatus } from "@/types/payment";
+import { PaymentReviewStatus, PaymentStatus, RefundStatus } from "@/types/payment";
 
 export const queryKeys = {
   // ─── Auth ────────────────────────────────────────────────────────────────
@@ -203,6 +203,8 @@ export const queryKeys = {
       ["payments", "patient", patientId] as const,
     refunds: (filters: RefundFilters) =>
       ["payments", "refunds", filters] as const,
+    paymentReviews: (filters: PaymentReviewFilters) =>
+      ["payments", "paymentReviews", filters] as const,
   },
 } as const;
 
@@ -211,6 +213,16 @@ export const queryKeys = {
 export interface RefundFilters {
   searchTerm?: string;
   status?: RefundStatus;
+  startDate?: string;
+  endDate?: string;
+  page?: number;
+  limit?: number;
+  sortBy?: string;
+  sortOrder?: "asc" | "desc";
+}
+export interface PaymentReviewFilters {
+  searchTerm?: string;
+  status?: PaymentReviewStatus;
   startDate?: string;
   endDate?: string;
   page?: number;

@@ -29,6 +29,15 @@ import { Filter, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
+export const paymentStatusOptions = [
+  { value: "PAID", label: "Paid" },
+  { value: "UNPAID", label: "Unpaid" },
+  { value: "FAILED", label: "Failed" },
+  { value: "REFUND_PENDING", label: "Refund Pending" },
+  { value: "REFUNDED", label: "Refunded" },
+  { value: "REFUND_FAILED", label: "Refund Failed" },
+];
+
 const PaymentsFilter = () => {
   const { setQuery, getQuery } = useQueryManager();
 
@@ -85,6 +94,19 @@ const FilterContent = () => {
   return (
     <div className="flex flex-col md:flex-row gap-3">
       <div className="flex flex-col md:flex-row gap-3">
+        <Select
+          defaultValue={getQuery("status") ?? ""}
+          onValueChange={(v) => setQuery("status", v)}
+        >
+          <SelectTrigger>
+            <SelectValue placeholder="All Status" />
+          </SelectTrigger>
+          <SelectContent>
+            {paymentStatusOptions.map((status) => (
+              <SelectItem key={status.value} value={status.value}>{status.label}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <div className="flex gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -148,7 +170,11 @@ const FilterContent = () => {
           </SelectContent>
         </Select>
       </div>
-      <Button variant="outline" onClick={clearQuery} className="self-start text-muted-foreground">
+      <Button
+        variant="outline"
+        onClick={clearQuery}
+        className="self-start text-muted-foreground"
+      >
         Reset Filters
       </Button>
     </div>
