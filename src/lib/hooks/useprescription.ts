@@ -86,3 +86,18 @@ export function useUpdatePrescription(id: string) {
     },
   });
 }
+
+export function useDownloadPrescription() {
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await api<Blob>(`/prescription/${id}/pdf`, {
+        responseType: "blob",
+      });
+
+      return {
+        blob: response,
+        id,
+      };
+    },
+  });
+}

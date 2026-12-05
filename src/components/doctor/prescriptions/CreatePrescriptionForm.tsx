@@ -16,6 +16,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { getDate } from "@/helpers/getDate";
 import { useCreatePrescription } from "@/lib/hooks/usePrescription";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -299,7 +300,7 @@ const CreatePrescriptionForm = () => {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
                     <FieldLabel htmlFor="followUpDate">
-                      Follow-up date
+                     {field.value ? getDate(new Date(field.value),"dd-MM-yyyy") :  "Follow-up date"}
                     </FieldLabel>
                   </Button>
                 </DropdownMenuTrigger>

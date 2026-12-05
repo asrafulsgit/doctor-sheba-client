@@ -7,6 +7,7 @@ import {
   Briefcase,
   MapPin,
   Phone,
+  Plus,
   Star,
   Wallet2,
 } from "lucide-react";
@@ -16,9 +17,16 @@ import { DoctorProfileSkeleton } from "./DoctorProfileSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
 import { useDoctorDetails } from "@/lib/hooks/UseDoctor";
 import Image from "next/image";
+import ReviewCard from "../reviews/ReviewCard";
+import { cn } from "@/lib/utils";
+import { useState } from "react";
+import { CustomDialog } from "@/hooks/useDialog";
+import CreateReviewForm from "./CreateReviewForm";
 
 const DoctorProfile = () => {
   const params = useParams();
+  const [isOpenReview, setIsOpenReview] = useState(false);
+
   const { data, isLoading, isError, error } = useDoctorDetails(
     params.id as string,
   );
@@ -32,7 +40,7 @@ const DoctorProfile = () => {
   if (isError || !doctor) {
     return (
       <EmptyState
-        title="Doctor not found"
+        title={isError ? error.message : "Doctor not found"}
         description="We couldn't load this doctor's profile. The profile may have been removed, the link may be incorrect, or there may be a temporary network issue. Please try again later."
       />
     );
@@ -44,8 +52,10 @@ const DoctorProfile = () => {
         <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-              <div className={`grid  h-30 w-30 shrink-0 place-items-center rounded-2xl 
-              shadow-elevated ${!doctor.profilePhoto && "bg-primary"}`}>
+              <div
+                className={`grid  h-30 w-30 shrink-0 place-items-center rounded-2xl 
+              shadow-elevated ${!doctor.profilePhoto && "bg-primary"}`}
+              >
                 {doctor?.profilePhoto ? (
                   <Image
                     src={doctor.profilePhoto}
@@ -55,8 +65,10 @@ const DoctorProfile = () => {
                     height={120}
                   />
                 ) : (
-                  <span className="text-2xl font-bold 
-                  text-primary-foreground">
+                  <span
+                    className="text-2xl font-bold 
+                  text-primary-foreground"
+                  >
                     {doctor?.name
                       .replace(/^Dr\.?\s+/i, "")
                       .split(" ")
@@ -193,35 +205,20 @@ const DoctorProfile = () => {
           <Reveal className="rounded-2xl border border-border bg-card p-4 sm:p-6 shadow-soft">
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Patient reviews</h2>
-              <span className="hidden sm:block text-sm text-muted-foreground">
-                Showing recent reviews
-              </span>
+              <Button
+                onClick={() => setIsOpenReview(true)}
+                className={cn(
+                  "text-xs sm:text-sm px-2 sm:px-4 py-1 sm:py-2 gap-1 sm:gap-2",
+                )}
+                size={"default"}
+              >
+                <Plus className="h-3 w-3 sm:h-4 sm:w-4" />
+                Write review
+              </Button>
             </div>
             <div className="mt-4 space-y-4">
               {reviews?.length ? (
-                reviews?.map((r) => (
-                  <div
-                    key={r.id}
-                    className="rounded-lg border border-border bg-surface p-4"
-                  >
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-foreground">
-                        {r.patient.name}
-                      </p>
-                      <div className="flex items-center gap-0.5 text-warning">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star
-                            key={i}
-                            className={`h-3.5 w-3.5 ${i < r.rating ? "fill-current" : "opacity-30"}`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="mt-2 text-sm text-muted-foreground">
-                      {r.comment}
-                    </p>
-                  </div>
-                ))
+                reviews?.map((r) => <ReviewCard key={r.id} review={r} />)
               ) : (
                 <p className="mt-4 text-center text-sm text-muted-foreground">
                   No review.
@@ -257,6 +254,19 @@ const DoctorProfile = () => {
           </Reveal>
         </aside>
       </section>
+
+      {isOpenReview && (
+        <CustomDialog
+          open={isOpenReview}
+          onOpenChange={setIsOpenReview}
+          title={`Write a Review for ${doctor.name}`}
+        >
+          <CreateReviewForm
+            onClose={() => setIsOpenReview(false)}
+            doctorId={doctor.id}
+          />
+        </CustomDialog>
+      )}
     </>
   );
 };

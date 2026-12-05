@@ -33,12 +33,13 @@ import { Calendar } from "@/components/ui/calendar";
 import { useEffect } from "react";
 import { PrescriptionForm } from "./CreatePrescriptionFromSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
+import { getDate } from "@/helpers/getDate";
 
 const UpdatePrescriptionForm = () => {
   const parmas = useParams();
+  const router = useRouter();
   const appointmentId = parmas.appointmentId as string;
   const prescriptionId = parmas.prescriptionId as string;
-  const router = useRouter();
   const form = useForm<PrescriptionFormValues>({
     resolver: zodResolver(prescriptionFormSchema),
     defaultValues: {
@@ -68,6 +69,10 @@ const UpdatePrescriptionForm = () => {
       });
     }
   }, [data?.data]);
+
+  const handleCancel = () => {
+    router.push("/doctor/prescriptions");
+  };
 
   const onSubmit = (data: PrescriptionFormValues) => {
     if (!appointmentId || !prescriptionId)
@@ -103,7 +108,7 @@ const UpdatePrescriptionForm = () => {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       <FieldGroup className="mt-5">
-        {/* ── Diagnosis ──────────────────────────────────────────── */}
+        {/* Diagnosis */}
         <Controller
           name="diagnosis"
           control={form.control}
@@ -122,7 +127,7 @@ const UpdatePrescriptionForm = () => {
           )}
         />
 
-        {/* ── Medications (dynamic) ──────────────────────────────── */}
+        {/* Medications (dynamic) */}
         <div>
           <div className="mb-2 flex items-center justify-between">
             <Label>Medications</Label>
@@ -272,7 +277,7 @@ const UpdatePrescriptionForm = () => {
           )}
         </div>
 
-        {/* ── Instructions ───────────────────────────────────────── */}
+        {/* Instructions */}
         <Controller
           name="instructions"
           control={form.control}
@@ -292,7 +297,7 @@ const UpdatePrescriptionForm = () => {
           )}
         />
 
-        {/* ── Follow-up date ─────────────────────────────────────── */}
+        {/* Follow-up date */}
         <Controller
           name="followUpDate"
           control={form.control}
@@ -302,7 +307,9 @@ const UpdatePrescriptionForm = () => {
                 <DropdownMenuTrigger asChild>
                   <Button variant="outline">
                     <FieldLabel htmlFor="followUpDate">
-                      Follow-up date
+                      {field.value
+                        ? getDate(new Date(field.value), "dd-MM-yyyy")
+                        : "Follow-up date"}
                     </FieldLabel>
                   </Button>
                 </DropdownMenuTrigger>
@@ -328,8 +335,10 @@ const UpdatePrescriptionForm = () => {
         />
       </FieldGroup>
 
-      {/* ── Actions ────────────────────────────────────────────── */}
       <div className="flex justify-end gap-2 pt-2">
+        <Button type="button" variant="outline" onClick={handleCancel}>
+          Cancel
+        </Button>
         <Button type="submit" disabled={form.formState.isSubmitting}>
           {isPending ? "Updating…" : "Update Prescription"}
         </Button>

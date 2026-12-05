@@ -133,7 +133,7 @@ function PatientRow({
 
 const PatientRowSkeleton = () => {
   return Array.from({ length: 3 }).map((_, index) => (
-    <div className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3">
+    <div key={index} className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3">
       <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
 
       <div className="min-w-0 flex-1 space-y-2">

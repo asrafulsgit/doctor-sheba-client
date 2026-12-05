@@ -7,7 +7,6 @@ import {
   Download,
   Eye,
   Hash,
-  Loader,
   Loader2,
   Mail,
   MapPin,
@@ -65,7 +64,7 @@ const PaymentActionMenu = ({ payment }: PaymentActionMenuProps) => {
           onClick={() => handleDownloadInvoice(payment.id)}
         >
           {isPending ? (
-            <Loader className="size-4 animate-spin" />
+            <Loader2 className="size-4 animate-spin" />
           ) : (
             <Download className="size-4" />
           )}

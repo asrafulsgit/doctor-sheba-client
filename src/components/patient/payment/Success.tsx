@@ -39,6 +39,18 @@ const PaymentSuccess = () => {
     router.push("/not-found");
     return null;
   }
+
+  const handleDownloadInvoice = () => {
+    downloadInvoice(paymentId, {
+      onSuccess: ({ blob, paymentId }) => {
+        downloader(blob, `invoice-${paymentId}.pdf`);
+      },
+      onError: (error) => {
+        toast.error(error.message || "Failed to download invoice");
+      },
+    });
+  };
+
   if (appointmentLoading) {
     return <PaymentSuccessSkeleton />;
   }
@@ -51,17 +63,6 @@ const PaymentSuccess = () => {
       />
     );
   }
-
-  const handleDownloadInvoice = () => {
-    downloadInvoice(paymentId, {
-      onSuccess: ({ blob, paymentId }) => {
-        downloader(blob, `invoice-${paymentId}.pdf`);
-      },
-      onError: (error) => {
-        toast.error(error.message || "Failed to download invoice");
-      },
-    });
-  };
 
   return (
     <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">

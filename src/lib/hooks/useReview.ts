@@ -6,7 +6,7 @@ import { ApiResponse } from "@/types/api-response";
 import { IReview } from "@/types/review";
 
 type CreateReviewInput = {
-  appointmentId: string;
+  doctorId: string;
   rating: number;
   comment: string;
 };
@@ -25,6 +25,9 @@ export function useCreateReview() {
     onSuccess: () => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.reviews.all,
+      });
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.doctors.all,
       });
     },
   });
