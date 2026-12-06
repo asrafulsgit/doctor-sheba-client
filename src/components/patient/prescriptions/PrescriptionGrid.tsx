@@ -1,9 +1,9 @@
-import useQueryManager from "@/hooks/UseQueryManager";
-import { useMyPrescriptions } from "@/lib/hooks/usePrescription";
+import useQueryManager from "@/hooks/UseQueryManager"; 
 import { PrescriptionFilters } from "@/lib/query/query-keys";
 import PrescriptionCardSkeleton from "./PrescriptionCardSkeleton";
 import PrescriptionCard from "./PrescriptionCard";
 import { EmptyState } from "@/components/shared/PageState";
+import { useMyPrescriptions } from "@/lib/hooks/usePrescription";
 
 const PrescriptionGrid = () => {
   const { getAllQueries } = useQueryManager();
