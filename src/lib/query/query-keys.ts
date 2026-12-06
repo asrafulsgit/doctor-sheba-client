@@ -167,6 +167,7 @@ export const queryKeys = {
   specialties: {
     all: ["specialties"] as const,
     list: () => ["specialties", "list"] as const,
+    specialties: (filters : SpecialtyFilters) => ["specialties", "list",filters] as const,
   },
 
   // ─── Health Tips ───────────────────────────────────────────────────
@@ -278,6 +279,11 @@ export interface PrescriptionFilters {
   limit?: string;
   sortBy?: string;
   sortOrder?: string;
+}
+export interface SpecialtyFilters {
+  searchTerm?: string;
+  page?: string;
+  limit?: string;
 }
 
 export interface PaymentFilters {

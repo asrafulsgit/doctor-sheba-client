@@ -2,7 +2,11 @@
 import DashboardHeader from "@/components/shared/DashboardHeader";
 import Stats from "./Stats";
 import useQueryManager from "@/hooks/UseQueryManager";
-import { PaymentFilters, PaymentReviewFilters } from "@/lib/query/query-keys";
+import {
+  PaymentFilters,
+  PaymentReviewFilters,
+  RefundFilters,
+} from "@/lib/query/query-keys";
 import {
   useGetPaymentReviews,
   useGetRefunds,
@@ -18,6 +22,10 @@ import PaymentReviewTable from "./PaymentReviewTable";
 import PaymentReviewFilter from "./PaymentReviewFilter";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { usePageGuard, usePagination } from "@/hooks/usePagination";
+import Pager from "@/components/shared/Pagination";
+import RefundFilter from "./RefundFilter";
+
 type TabValue = "payments" | "refunds" | "reviews";
 const AdminPayments = () => {
   const searchParams = useSearchParams();
@@ -65,6 +73,7 @@ const AdminPayments = () => {
         </TabsContent>
 
         <TabsContent value="refunds">
+          <RefundFilter />
           <AdminRefundContent />
         </TabsContent>
 
@@ -78,10 +87,13 @@ const AdminPayments = () => {
 
 function PaymentsContent() {
   const { getAllQueries } = useQueryManager();
+  const pagination = usePagination();
   const allQueries: PaymentFilters = getAllQueries();
   const { data, isLoading, isError, error } = usePayments(allQueries);
   const payments = data?.data?.payments;
   const statsData = data?.data?.stats;
+  const meta = data?.meta;
+  const isRedirecting = usePageGuard(meta, pagination);
   const stats = {
     paidAmount: statsData?.paidAmount ?? 0,
     unPaidAmount: statsData?.unPaidAmount ?? 0,
@@ -98,19 +110,30 @@ function PaymentsContent() {
 
       <PaymentTable
         payments={payments ?? []}
-        isLoading={isLoading}
+        isLoading={isLoading || isRedirecting}
         error={error}
         isError={isError}
+      />
+
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
       />
     </>
   );
 }
 
 function AdminRefundContent() {
-  const { data, isLoading, isError, error } = useGetRefunds({});
+  const { getAllQueries } = useQueryManager();
+  const pagination = usePagination();
+  const allQueries: RefundFilters = getAllQueries();
+  const { data, isLoading, isError, error } = useGetRefunds(allQueries);
   const refunds = data?.data;
+  const meta = data?.meta;
+  const isRedirecting = usePageGuard(meta, pagination);
 
-  if (isLoading) {
+  if (isLoading || isRedirecting) {
     return (
       <div className="mt-2">
         <RowSkeleton />
@@ -132,7 +155,16 @@ function AdminRefundContent() {
     );
   }
 
-  return <RefundTable refunds={refunds} />;
+  return (
+    <>
+      <RefundTable refunds={refunds} />
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
+      />
+    </>
+  );
 }
 
 function AdminPaymentReviewContent() {

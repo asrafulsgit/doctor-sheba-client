@@ -32,7 +32,7 @@ const PatientsFilter = () => {
         text-muted-foreground"
         />
         <Input
-          placeholder="Search doctors by name or specialty…"
+          placeholder="Search doctors by name, contact or email…"
           className="pl-9"
           onChange={(e) => setSearchInput(e.target.value)}
         />

@@ -34,6 +34,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { StatusBadge } from "@/components/ui/badge";
+import { usePageGuard, usePagination } from "@/hooks/usePagination";
+import Pager from "@/components/shared/Pagination";
 
 const headers = [
   "PATIENT",
@@ -48,11 +50,14 @@ const headers = [
 
 const PatientRecordTable = () => {
   const router = useRouter();
+  const pagination = usePagination();
   const { getAllQueries } = useQueryManager();
   const [suspendTarget, setSuspendTarget] = useState<Patient | null>(null);
   const allQueries: PatientFilters = getAllQueries();
   const { data, isLoading, isError, error } = usePatients(allQueries);
   const patients = data?.data ?? [];
+  const meta = data?.meta;
+  const isRedirecting = usePageGuard(meta, pagination);
 
   const {
     mutate: updateSuspendOrActivate,
@@ -147,18 +152,27 @@ const PatientRecordTable = () => {
           </TableBody>
         </Table>
       </div>
-      <ConfirmDialog
-        open={!!suspendTarget}
-        onOpenChange={(o) => !o && setSuspendTarget(null)}
-        title="Suspend this patient?"
-        description={
-          suspendTarget
-            ? `${suspendTarget.name} will be hidden from patients.`
-            : ""
-        }
-        confirmLabel="Suspend"
-        onConfirm={handleConfirmSuspend}
+
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
       />
+
+      {!!suspendTarget && (
+        <ConfirmDialog
+          open={!!suspendTarget}
+          onOpenChange={(o) => !o && setSuspendTarget(null)}
+          title="Suspend this patient?"
+          description={
+            suspendTarget
+              ? `${suspendTarget.name} will be hidden from patients.`
+              : ""
+          }
+          confirmLabel="Suspend"
+          onConfirm={handleConfirmSuspend}
+        />
+      )}
     </>
   );
 };

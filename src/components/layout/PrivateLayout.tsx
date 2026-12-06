@@ -1,31 +1,11 @@
 "use client";
-import {
-  Menu,
-  X,
-  LogOut,
-  Stethoscope,
-  ChevronRight,
-  LayoutDashboard,
-  Calendar,
-  Users,
-  FileText,
-  FlaskConical,
-  Wallet2,
-  HeartPulse,
-  Star,
-  Settings,
-  ClipboardList,
-  ListChecks,
-  UserCog,
-  BarChart3,
-  Tags,
-} from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { User, UserRole } from "@/types/user";
+import { UserRole } from "@/types/user";
 import { Logo } from "../shared/Logo";
 import {
   Sheet,
@@ -42,63 +22,15 @@ import {
 import { useLogout } from "@/lib/hooks/useAuth";
 import { toast } from "sonner";
 import Image from "next/image";
-
-interface NavItem {
-  to: string;
-  label: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const PATIENT_NAV: NavItem[] = [
-  { to: "/patient/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/patient/appointments", label: "Appointments", icon: Calendar },
-  { to: "/patient/doctors", label: "My Doctors", icon: Users },
-  { to: "/patient/prescriptions", label: "Prescriptions", icon: FileText },
-  { to: "/patient/reports", label: "Medical Reports", icon: FlaskConical },
-  { to: "/patient/payments", label: "Payments", icon: Wallet2 },
-  { to: "/patient/health-profile", label: "Health Profile", icon: HeartPulse },
-  { to: "/patient/settings", label: "Settings", icon: Settings },
-];
-
-const DOCTOR_NAV: NavItem[] = [
-  { to: "/doctor/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/doctor/appointments", label: "Appointments", icon: Calendar },
-  { to: "/doctor/patients", label: "Patient Records", icon: Users },
-  { to: "/doctor/schedules", label: "Schedules", icon: ListChecks },
-  { to: "/doctor/prescriptions", label: "Prescriptions", icon: ClipboardList },
-  { to: "/doctor/health-tips", label: "Health Tips", icon: FileText },
-  { to: "/doctor/reviews", label: "Reviews", icon: Star },
-  { to: "/doctor/earnings", label: "Earnings", icon: Wallet2 },
-  { to: "/doctor/settings", label: "Settings", icon: Settings },
-];
-
-const ADMIN_NAV: NavItem[] = [
-  { to: "/admin/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { to: "/admin/doctors", label: "Doctors", icon: Stethoscope },
-  { to: "/admin/patients", label: "Patients", icon: Users },
-  { to: "/admin/appointments", label: "Appointments", icon: Calendar },
-  { to: "/admin/schedules", label: "Schedules", icon: ListChecks },
-  { to: "/admin/payments", label: "Payments", icon: Wallet2 },
-  { to: "/admin/specialties", label: "Specialties", icon: Tags },
-  { to: "/admin/admins", label: "Admins", icon: UserCog },
-];
-
-function navFor(role: UserRole): NavItem[] {
-  if (role === "PATIENT") return PATIENT_NAV;
-  if (role === "DOCTOR") return DOCTOR_NAV;
-  if (role === "ADMIN" || role === "SUPER_ADMIN") return ADMIN_NAV;
-  return [];
-}
-
-function roleLabel(role: UserRole) {
-  if (role === "PATIENT") return "Patient";
-  if (role === "DOCTOR") return "Doctor";
-  if (role === "ADMIN" || role === "SUPER_ADMIN") return "Administrator";
-}
+import { navFor, roleLabel } from "@/helpers/getNav";
+import { ChevronRight, LogOut, Menu } from "lucide-react";
+import { NavItem } from "@/constants/nav-links";
 
 const PrivateLayout = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+
   const { data, isLoading } = useMe();
   const user = data?.data;
   const nav = navFor(user?.role);
@@ -129,7 +61,7 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
         <header className="sticky top-0 z-40 border-b border-border bg-background">
           <div className="max-w-7xl mx-auto flex h-16 items-center justify-between px-2 sm:px-4 lg:px-6">
             <div className="flex items-center gap-3">
-              <Sheet>
+              <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger asChild>
                   <Button
                     variant="outline"
@@ -147,7 +79,11 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
                     </SheetTitle>
                   </SheetHeader>
                   <aside className="bg-background shadow-elevated">
-                    <SidebarNav nav={nav} pathname={pathname} />
+                    <SidebarNav
+                      nav={nav}
+                      pathname={pathname}
+                      onNavigate={() => setOpen(false)}
+                    />
                   </aside>
                 </SheetContent>
               </Sheet>
@@ -156,7 +92,7 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
                 href="/"
                 className="flex items-center gap-2 font-semibold text-foreground"
               >
-                <Logo />
+                <Logo isHidden />
               </Link>
             </div>
             <div className="flex items-center gap-3">

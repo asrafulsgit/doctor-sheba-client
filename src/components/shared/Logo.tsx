@@ -3,9 +3,11 @@ import { Stethoscope } from "lucide-react";
 
 export function Logo({
   compact = false,
+  isHidden = false,
   className,
 }: {
   compact?: boolean;
+  isHidden?: boolean;
   className?: string;
 }) {
   return (
@@ -19,9 +21,9 @@ export function Logo({
         <Stethoscope className="size-5" />
       </span>
       {compact ? (
-        <span className="sr-only">DoctorSheba</span>
+        <span className={isHidden ? "hidden sm:block" : "sr-only "}>DoctorSheba</span>
       ) : (
-        <span className="text-[18px]">
+        <span className={isHidden ? "hidden sm:block text-[18px]" : "text-[18px]"}>
           Doctor<span className="text-primary">Sheba</span>
         </span>
       )}

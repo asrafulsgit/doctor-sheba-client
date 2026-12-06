@@ -7,7 +7,6 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-  PaginationEllipsis,
 } from "@/components/ui/pagination";
 import {
   Select,
@@ -19,26 +18,17 @@ import {
 import { cn } from "@/lib/utils";
 import { PaginationMeta } from "@/types/api-response";
 
-const DEFAULT_PAGE_LIMITS = [6, 10, 20, 50] as const;
+const DEFAULT_PAGE_LIMITS = [1, 2, 6, 10, 20, 50] as const;
 
-function getPageRange(
-  total: number,
-  current: number,
-  sibling = 1,
-): (number | "ellipsis")[] {
-  const totalNumbers = sibling * 2 + 5;
-  if (total <= totalNumbers)
-    return Array.from({ length: total }, (_, index) => index + 1);
-
-  const left = Math.max(current - sibling, 2);
-  const right = Math.min(current + sibling, total - 1);
-  const range: (number | "ellipsis")[] = [1];
-
-  if (left > 2) range.push("ellipsis");
-  for (let page = left; page <= right; page += 1) range.push(page);
-  if (right < total - 1) range.push("ellipsis");
-  range.push(total);
-  return range;
+// A fixed-size window of page numbers that follows the current page and
+// stops at the edges: 1 -> [1,2,3], 3 -> [2,3,4], 5 -> [4,5,6], last -> [18,19,20].
+function getVisiblePages(totalPages: number, current: number, size = 3): number[] {
+  const count = Math.min(size, totalPages);
+  const start = Math.min(
+    Math.max(current - Math.floor(count / 2), 1),
+    totalPages - count + 1,
+  );
+  return Array.from({ length: count }, (_, i) => start + i);
 }
 
 interface PagerProps {
@@ -47,7 +37,7 @@ interface PagerProps {
   onLimitChange: (limit: number) => void;
   className?: string;
   showSummary?: boolean;
-  siblingCount?: number;
+  visiblePages?: number;
   limitOptions?: readonly number[];
 }
 
@@ -57,7 +47,7 @@ const Pager = ({
   onLimitChange,
   className,
   showSummary = true,
-  siblingCount = 1,
+  visiblePages = 3,
   limitOptions = DEFAULT_PAGE_LIMITS,
 }: PagerProps) => {
   if (!meta || meta.total === 0) return null;
@@ -68,7 +58,7 @@ const Pager = ({
   const isLast = page >= totalPages;
   const start = (page - 1) * limit + 1;
   const end = Math.min(page * limit, total);
-  const pages = getPageRange(totalPages, page, siblingCount);
+  const pages = getVisiblePages(totalPages, page, visiblePages);
   const limits = Array.from(new Set([limit, ...limitOptions])).sort(
     (a, b) => a - b,
   );
@@ -81,20 +71,20 @@ const Pager = ({
   return (
     <div
       className={cn(
-        "mt-6 mb-24 flex flex-col gap-3 border-t border-border pt-4 sm:mb-0 sm:flex-row sm:items-center sm:justify-between",
+        "mt-6 mb-2 flex  gap-3 border-t border-border pt-4 sm:mb-0 sm:items-center sm:justify-between",
         className,
       )}
     >
       <div className="flex items-center gap-2">
-        <span className="text-xs text-muted-foreground">Rows per page</span>
+        <span className="hidden sm:block text-xs text-muted-foreground">Rows</span>
         <Select
           value={String(limit)}
           onValueChange={(value) => onLimitChange(Number(value))}
         >
-          <SelectTrigger className="h-8 w-[4.75rem]" aria-label="Rows per page">
+          <SelectTrigger className="max-w-17" aria-label="Rows per page">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent align="start">
+          <SelectContent align="start" className="max-w-17">
             {limits.map((option) => (
               <SelectItem key={option} value={String(option)}>
                 {option}
@@ -103,16 +93,16 @@ const Pager = ({
           </SelectContent>
         </Select>
       </div>
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-end sm:gap-4">
+      <div className="flex w-full sm:items-center text-right justify-end sm:gap-4">
         {showSummary && (
-          <p className="text-center text-xs text-muted-foreground sm:text-right">
+          <p className="hidden sm:block text-center text-xs text-muted-foreground sm:text-right">
             Showing <span className="font-medium text-foreground">{start}</span>
             –<span className="font-medium text-foreground">{end}</span> of{" "}
             <span className="font-medium text-foreground">{total}</span>
           </p>
         )}
         {totalPages > 1 && (
-          <Pagination className="mx-0 w-auto justify-center sm:justify-end">
+          <Pagination className="mx-0 w-auto justify-end">
             <PaginationContent>
               <PaginationItem>
                 <PaginationPrevious
@@ -122,23 +112,17 @@ const Pager = ({
                   onClick={goTo(page - 1)}
                 />
               </PaginationItem>
-              {pages.map((p, i) =>
-                p === "ellipsis" ? (
-                  <PaginationItem key={`e-${i}`}>
-                    <PaginationEllipsis />
-                  </PaginationItem>
-                ) : (
-                  <PaginationItem key={p}>
-                    <PaginationLink
-                      href="#"
-                      isActive={p === page}
-                      onClick={goTo(p)}
-                    >
-                      {p}
-                    </PaginationLink>
-                  </PaginationItem>
-                ),
-              )}
+              {pages.map((p) => (
+                <PaginationItem key={p}>
+                  <PaginationLink
+                    href="#"
+                    isActive={p === page}
+                    onClick={goTo(p)}
+                  >
+                    {p}
+                  </PaginationLink>
+                </PaginationItem>
+              ))}
               <PaginationItem>
                 <PaginationNext
                   href="#"

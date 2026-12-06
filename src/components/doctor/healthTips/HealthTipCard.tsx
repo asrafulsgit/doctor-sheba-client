@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { GridProps } from "./MyHealthTipsGrid";
+import { GridProps, PublishTarget } from "./MyHealthTipsGrid";
 import { IHealthTip } from "@/types/health-tips";
 import { ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
 import { getDate } from "@/helpers/getDate";
@@ -7,7 +7,11 @@ import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
-type CardProps = Omit<GridProps, "tips"> & { tip: IHealthTip };
+type CardProps = {
+  tip: IHealthTip;
+  onDelete: (slug: string) => void;
+  onTogglePublish: (target: PublishTarget) => void;
+};
 
 const HealthTipCard = memo(function HealthTipCard({
   tip,

@@ -1,15 +1,17 @@
 import { api } from "@/lib/api/api-client";
-import { queryKeys } from "@/lib/query/query-keys";
+import { queryKeys, SpecialtyFilters } from "@/lib/query/query-keys";
 import { ApiResponse } from "@/types/api-response";
 import { Specialty } from "@/types/specialties";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export type SpecialtyInput = Pick<Specialty, "title" | "icon">;
 
-export function useSpecialties() {
+export function useSpecialties(filters : SpecialtyFilters) {
   return useQuery({
-    queryKey: queryKeys.specialties.list(),
-    queryFn: () => api<ApiResponse<Specialty[]>>("/specialties"),
+    queryKey: queryKeys.specialties.specialties(filters),
+    queryFn: () => api<ApiResponse<Specialty[]>>("/specialties",{
+      params : filters
+    }),
     staleTime: 1000 * 60 * 10,
   });
 }

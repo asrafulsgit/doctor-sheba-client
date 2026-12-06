@@ -1,45 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Plus,
-  Pencil,
-  Trash2,
-  Eye,
-  ExternalLink,
-  FileText,
-} from "lucide-react";
+import { Plus } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import { Switch } from "@/components/ui/switch";
 import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import DashboardHeader from "@/components/shared/DashboardHeader";
-import type { IHealthTip } from "@/types/health-tips";
 import {
   useDeleteHealthTip,
   useMyHealthTips,
   useUpdateHealthTip,
 } from "@/lib/hooks/useHealthTip";
-import { EmptyState } from "@/components/shared/PageState";
 import MyHealthTipSkeleton from "./MyHealthTipSkeleton";
 
 import MyHealthTipsGrid, { type PublishTarget } from "./MyHealthTipsGrid";
+import { usePageGuard, usePagination } from "@/hooks/usePagination";
+import Pager from "@/components/shared/Pagination";
+import { IHealthTipFilter } from "@/types/health-tips";
+import useQueryManager from "@/hooks/UseQueryManager";
 
 const MyHealthTips = () => {
+  const { getAllQueries } = useQueryManager();
+  const pagination = usePagination();
   const [deleting, setDeleting] = useState<string | null>(null);
   const [publishTarget, setPublishTarget] = useState<PublishTarget | null>(
     null,
   );
 
-  const { data, isLoading, isError } = useMyHealthTips();
+  const allQueries: IHealthTipFilter = getAllQueries();
+  const { data, isLoading, isError, error } = useMyHealthTips(allQueries);
   const { mutate: updateTip, isPending: isUpdating } = useUpdateHealthTip();
-  const { mutate: deleteTip, isPending } = useDeleteHealthTip();
-  const tips = data?.data?.tips;
+  const { mutate: deleteTip, isPending: isDeleteLoading } =
+    useDeleteHealthTip();
+  const tips = data?.data?.tips ?? [];
   const stats = data?.data?.stats;
 
+  const meta = data?.meta;
+  const isRedirecting = usePageGuard(meta, pagination);
+
   const handleDelete = () => {
-    if (!deleting) return;
+    if (!deleting || isDeleteLoading) return;
 
     deleteTip(
       { slug: deleting },
@@ -58,7 +59,7 @@ const MyHealthTips = () => {
   const confirmPublishToggle = () => {
     if (!publishTarget) return;
 
-    const { slug, isPublished } = publishTarget; // isPublished = NEXT state
+    const { slug, isPublished } = publishTarget;
 
     updateTip(
       { slug, data: { isPublished } },
@@ -75,12 +76,6 @@ const MyHealthTips = () => {
       },
     );
   };
-
-  if (isLoading) return <MyHealthTipSkeleton />;
-
-  if (isError) {
-    return <EmptyState title="Failed to load your health tips." />;
-  }
 
   return (
     <>
@@ -104,9 +99,18 @@ const MyHealthTips = () => {
       </div>
 
       <MyHealthTipsGrid
-        tips={tips ?? []}
+        tips={tips}
         onDelete={setDeleting}
         onTogglePublish={setPublishTarget}
+        isLoading={isLoading || isRedirecting}
+        isError={isError}
+        error={error}
+      />
+
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
       />
 
       {publishTarget && (

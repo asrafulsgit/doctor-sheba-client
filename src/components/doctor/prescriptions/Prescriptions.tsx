@@ -1,26 +1,15 @@
 "use client";
-import { Plus, Search } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import DashboardHeader from "@/components/shared/DashboardHeader";
-import { EmptyState } from "@/components/shared/PageState";
-import PrescriptionCard from "./PrescriptionCard";
-import useQueryManager from "@/hooks/UseQueryManager";
-import { PrescriptionFilters } from "@/lib/query/query-keys";
 import PrescriptionFilter from "./PrescriptionFilter";
-import PrescriptionCardSkeleton from "@/components/patient/prescriptions/PrescriptionCardSkeleton";
 import { useState } from "react";
 import { CustomDialog } from "@/hooks/useDialog";
 import AppointmentPicker from "./AppointmentPicker";
-import { useMyPrescriptions } from "@/lib/hooks/usePrescription";
+import PrescriptionGrid from "./PrescriptionGrid";
 
 const DoctorPrescriptions = () => {
-  const { getAllQueries } = useQueryManager();
-  const filters: PrescriptionFilters = getAllQueries();
-
   const [isCreate, setIsCreate] = useState(false);
-
-  const { data, isLoading, isError, error } = useMyPrescriptions(filters);
-  const prescriptions = data?.data || [];
 
   return (
     <>
@@ -35,25 +24,8 @@ const DoctorPrescriptions = () => {
         }
       />
       <PrescriptionFilter />
-      {isLoading ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          <PrescriptionCardSkeleton />
-        </div>
-      ) : prescriptions.length ? (
-        <div className="grid gap-4 lg:grid-cols-2">
-          {prescriptions.map((prescription) => (
-            <PrescriptionCard
-              key={prescription.id}
-              prescription={prescription}
-            />
-          ))}
-        </div>
-      ) : (
-        <EmptyState
-          title="No prescription found"
-          description={isError ? error.message : "Try again later"}
-        />
-      )}
+
+      <PrescriptionGrid />
 
       {isCreate && (
         <CustomDialog

@@ -16,6 +16,7 @@ import { Specialty } from "@/types/specialties";
 
 import SpecialtiesTable from "./SpecialtiesTable";
 import SpecialtyFormDialog from "./SpecialtyFormDialog";
+import SpecialtyFilter from "./SpecialtyFilter";
 
 const AdminSpecialties = () => {
   const [createOpen, setCreateOpen] = useState(false);
@@ -97,6 +98,8 @@ const AdminSpecialties = () => {
           </Button>
         }
       />
+
+      <SpecialtyFilter />
 
       <SpecialtiesTable
         onEdit={setEditingSpecialty}

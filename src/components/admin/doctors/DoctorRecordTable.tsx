@@ -19,6 +19,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { usePageGuard, usePagination } from "@/hooks/usePagination";
 import useQueryManager from "@/hooks/UseQueryManager";
 import {
   useDoctors,
@@ -26,18 +27,13 @@ import {
   useSuspendOrActivateDoctor,
 } from "@/lib/hooks/UseDoctor";
 import { IDoctor, IDoctorFilter } from "@/types/doctors";
-import {
-  Eye,
-  ListChecks,
-  MoreHorizontal,
-  Power,
-  Star,
-} from "lucide-react";
+import { Eye, ListChecks, MoreHorizontal, Power, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { memo, useCallback, useState } from "react";
 import { toast } from "sonner";
+import Pager from "@/components/shared/Pagination";
 
 const headers = [
   "DOCTOR",
@@ -88,8 +84,10 @@ const DoctorRow = memo(function DoctorRow({
             )}
           </div>
           <div>
-            <p className="flex items-center gap-1 font-medium text-foreground 
-            hover:text-primary hover:underline">
+            <p
+              className="flex items-center gap-1 font-medium text-foreground 
+            hover:text-primary hover:underline"
+            >
               {doctor.name}
             </p>
             <p className="text-xs text-muted-foreground">{doctor.email}</p>
@@ -160,13 +158,15 @@ const DoctorRow = memo(function DoctorRow({
 
 const DoctorRecordTable = () => {
   const router = useRouter();
+  const pagination = usePagination();
   const { getAllQueries } = useQueryManager();
   const [suspendTarget, setSuspendTarget] = useState<IDoctor | null>(null);
 
   const allQueries: IDoctorFilter = getAllQueries();
   const { data, isLoading, isError, error } = useDoctorsAdmin(allQueries);
   const doctors = data?.data || [];
-
+  const meta = data?.meta;
+  const isRedirecting = usePageGuard(meta, pagination);
   const {
     mutate: updateSuspendOrActivate,
     isPending,
@@ -214,7 +214,7 @@ const DoctorRecordTable = () => {
     );
   }, [suspendTarget]);
 
-  if (isLoading)
+  if (isLoading || isRedirecting)
     return (
       <div className="mt-2">
         <RowSkeleton />
@@ -279,6 +279,12 @@ const DoctorRecordTable = () => {
         }
         confirmLabel="Suspend"
         onConfirm={handleConfirmSuspend}
+      />
+
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
       />
     </>
   );

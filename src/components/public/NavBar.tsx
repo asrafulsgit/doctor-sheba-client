@@ -13,12 +13,14 @@ import {
 } from "../ui/sheet";
 import { usePathname } from "next/navigation";
 import { publicNavBarLinks } from "@/constants/nav-links";
-import { User, UserRole } from "@/types/user";
+import { UserRole } from "@/types/user";
 import { ROLE_HOME } from "@/proxyHelpers/config";
 import { useMe } from "@/lib/hooks/useUser";
+import { useState } from "react";
 
 export function PublicNavBar() {
   const pathName = usePathname();
+  const [open, setOpen] = useState(false);
   const { data, isLoading } = useMe();
   const user = data?.data;
 
@@ -69,7 +71,7 @@ export function PublicNavBar() {
               </>
             )}
           </nav>
-          <Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
@@ -98,7 +100,9 @@ export function PublicNavBar() {
                     asChild
                     className="justify-start"
                   >
-                    <Link href={item.to}>{item.label}</Link>
+                    <Link onClick={() => setOpen(false)} href={item.to}>
+                      {item.label}
+                    </Link>
                   </Button>
                 ))}
 

@@ -103,7 +103,9 @@ const FilterContent = () => {
           </SelectTrigger>
           <SelectContent>
             {paymentStatusOptions.map((status) => (
-              <SelectItem key={status.value} value={status.value}>{status.label}</SelectItem>
+              <SelectItem key={status.value} value={status.value}>
+                {status.label}
+              </SelectItem>
             ))}
           </SelectContent>
         </Select>
@@ -154,21 +156,6 @@ const FilterContent = () => {
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
-        <Select
-          defaultValue={getQuery("limit") ?? ""}
-          onValueChange={(v) => setQuery("limit", v)}
-        >
-          <SelectTrigger>
-            <SelectValue placeholder="Limit" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="10">10</SelectItem>
-            <SelectItem value="20">20</SelectItem>
-            <SelectItem value="50">50</SelectItem>
-            <SelectItem value="100">100</SelectItem>
-            <SelectItem value="150">150</SelectItem>
-          </SelectContent>
-        </Select>
       </div>
       <Button
         variant="outline"
