@@ -1,7 +1,6 @@
 import useQueryManager from "@/hooks/UseQueryManager";
 import { useMyPrescriptions } from "@/lib/hooks/usePrescription";
 import { PrescriptionFilters } from "@/lib/query/query-keys";
-import React from "react";
 import PrescriptionCardSkeleton from "./PrescriptionCardSkeleton";
 import PrescriptionCard from "./PrescriptionCard";
 import { EmptyState } from "@/components/shared/PageState";
