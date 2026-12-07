@@ -32,6 +32,7 @@ export interface IAppointment {
   paymentStatus: PaymentStatus;
   schedule: ISchedule;
   payments: Payment[];
+  requiresAdminReview: boolean;
   createdAt: string;
   updatedAt: string;
 }

@@ -39,8 +39,7 @@ const AppointmentActionMenu = ({ appointment }: AppointmentActionMenuProps) => {
     updateAppointment(
       { appointmentId, status: status },
       {
-        onSuccess: (data) => {
-          console.log(data);
+        onSuccess: () => {
           toast.success(`Appointment  successfully.`);
         },
         onError: (error: any) => {

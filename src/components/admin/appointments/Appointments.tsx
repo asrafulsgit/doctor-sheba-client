@@ -1,4 +1,3 @@
-"use client";
 import DashboardHeader from "@/components/shared/DashboardHeader";
 import AppointmentTable from "./AppointmentTable";
 import AppointmentFilter from "@/components/patient/appointments/AppointmentFilter";

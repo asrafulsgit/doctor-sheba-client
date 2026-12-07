@@ -6,13 +6,18 @@ import { useHealthTips } from "@/lib/hooks/useHealthTip";
 import HealthTipCard from "./HealthTipCard";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { IHealthTipFilter } from "@/types/health-tips";
+import { usePageGuard, usePagination } from "@/hooks/usePagination";
+import Pager from "@/components/shared/Pagination";
 
 const HealthTipGrid = () => {
   const { getAllQueries } = useQueryManager();
+  const pagination = usePagination();
   const allQueries: IHealthTipFilter = getAllQueries();
   const { data, isLoading, isError, error } = useHealthTips(allQueries);
   const healthTips = data?.data ?? [];
+  const meta = data?.meta;
 
+  const isRedirecting = usePageGuard(meta, pagination);
   if (isLoading) {
     return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -30,13 +35,21 @@ const HealthTipGrid = () => {
     );
   }
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      {healthTips.map((article, index) => (
-        <Reveal key={article.slug} delay={index * 0.07} className="h-full">
-          <HealthTipCard article={article} key={article.slug} />
-        </Reveal>
-      ))}
-    </div>
+    <>
+      {" "}
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {healthTips.map((article, index) => (
+          <Reveal key={article.slug} delay={index * 0.07} className="h-full">
+            <HealthTipCard article={article} key={article.slug} />
+          </Reveal>
+        ))}
+      </div>
+      <Pager
+        meta={meta}
+        onPageChange={pagination.setPage}
+        onLimitChange={pagination.setLimit}
+      />
+    </>
   );
 };
 
