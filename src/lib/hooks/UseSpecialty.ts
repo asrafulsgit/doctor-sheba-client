@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export type SpecialtyInput = Pick<Specialty, "title" | "icon">;
 
-export function useSpecialties(filters : SpecialtyFilters) {
+export function useSpecialties(filters: SpecialtyFilters = {}) {
   return useQuery({
     queryKey: queryKeys.specialties.specialties(filters),
     queryFn: () => api<ApiResponse<Specialty[]>>("/specialties",{
