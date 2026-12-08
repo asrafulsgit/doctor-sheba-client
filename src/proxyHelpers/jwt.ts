@@ -2,7 +2,6 @@ import jwt from "jsonwebtoken";
 import { UserRole } from "@/types/user";
 import { COOKIE_NAMES } from "./config";
 
-// JWT Payload
 
 export interface JWTPayload {
   sub: string; // userId
@@ -10,13 +9,12 @@ export interface JWTPayload {
   role: UserRole;
   iat: number;
   exp: number;
-  jti?: string; // JWT ID
+  jti?: string; 
 }
 
 const accessTokenSecret = process.env.JWT_ACCESS_TOKEN_SECRET;
 const refreshTokenSecret = process.env.JWT_REFRESH_TOKEN_SECRET;
 
-// decode access and refresh tokens
 export function decodeJWT(
   token: string,
   name: string,

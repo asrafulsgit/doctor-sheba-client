@@ -48,12 +48,22 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     ? decodeJWT(accessTokenRaw, COOKIE_NAMES.ACCESS_TOKEN)
     : { payload: null, verification: false };
 
+  console.log("AUTH DEBUG:", {
+    pathname,
+    hasAccessToken: !!accessTokenRaw,
+    hasRefreshToken: !!refreshTokenRaw,
+    accessTokenValid: authObject.verification,
+    accessTokenPayload: authObject.payload,
+  });
   // 5. Token refresh pipeline
-  //    Trigger if: access token is fully expired but we have a refresh token, OR
+  //    Trigger if: access token is fully expired or not found but we have a refresh token
   if (!authObject.verification && refreshTokenRaw) {
     const jwtDecoded = decodeJWT(refreshTokenRaw, COOKIE_NAMES.REFRESH_TOKEN);
     const refreshResult = await attemptTokenRefresh(refreshTokenRaw);
-
+    console.log("REFRESH DEBUG:", {
+      refreshTokenValid: jwtDecoded.verification,
+      refreshTokenPayload: jwtDecoded.payload,
+    });
     if (
       jwtDecoded.verification &&
       refreshResult.success &&
@@ -93,7 +103,7 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     return response;
   }
 
-  // 8. Protected route guard 
+  // 8. Protected route guard
   const routeConfig = matchProtectedRoute(pathname);
 
   if (routeConfig) {

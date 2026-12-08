@@ -11,7 +11,7 @@ const SearchDoctor = () => {
   const router = useRouter();
   const [q, setQ] = useState("");
   const { data, isLoading, isError, error } = useSpecialties({ limit: "5" });
-  const specialties = data?.data;
+  const specialties = data?.data ?? [];
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +40,7 @@ const SearchDoctor = () => {
           Find doctors
         </Button>
       </div>
-      {specialties?.length && (
+      {specialties?.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <span className="text-xs text-muted-foreground">Popular:</span>
           {specialties?.map((s) => (
