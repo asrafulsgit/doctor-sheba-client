@@ -4,6 +4,7 @@ import { Row } from "./Success";
 import { Calendar, Clock } from "lucide-react";
 import { format } from "date-fns";
 import { StatusBadge } from "@/components/ui/badge";
+import { formatReference } from "@/helpers/formatReference";
 
 const AppointmentDetailsCard = ({
   appointment,
@@ -14,7 +15,7 @@ const AppointmentDetailsCard = ({
     <dl className="mt-4 space-y-3 text-sm">
       <Row
         label="Appointment ID"
-        value={<span className="font-mono">{appointment.id}</span>}
+        value={<span className="font-mono">{formatReference(appointment.id,8)}</span>}
       />
       <Row label="Doctor" value={appointment.doctor.name} />
       <Row label="Specialty" value={appointment.doctor.designation} />

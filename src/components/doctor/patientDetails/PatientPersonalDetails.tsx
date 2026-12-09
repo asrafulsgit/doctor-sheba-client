@@ -12,7 +12,7 @@ const PatientPersonalDetails = ({
   return (
     <section className="flex flex-wrap items-start gap-6 rounded-2xl border border-border bg-card p-6 shadow-soft">
       <div
-        className="grid h-20 w-19 place-items-center overflow-hidden rounded-full
+        className="grid h-20 w-20 place-items-center overflow-hidden rounded-full
           bg-primary-soft text-2xl font-semibold text-primary"
       >
         {patient?.profilePhoto ? (
@@ -20,7 +20,7 @@ const PatientPersonalDetails = ({
             src={patient.profilePhoto ?? ""}
             alt="Profile"
             className="h-full w-full object-cover"
-            width={75}
+            width={80}
             height={80}
           />
         ) : (

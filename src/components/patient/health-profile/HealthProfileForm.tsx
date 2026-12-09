@@ -32,6 +32,13 @@ import {
 } from "@/constants/patient/data";
 import HealthProfileSkeleton from "./HealthProfileSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { getDate } from "@/helpers/getDate";
+import { Calendar } from "@/components/ui/calendar";
 
 const healthProfileSchema = z.object({
   gender: z.enum(GENDER_OPTIONS, { error: "Gender is required" }),
@@ -170,12 +177,38 @@ const HealthProfileForm = () => {
             render={({ field, fieldState }) => (
               <Field data-invalid={fieldState.invalid}>
                 <FieldLabel htmlFor="dob">Date of birth</FieldLabel>
-                <Input
-                  {...field}
-                  id="dob"
-                  type="date"
-                  aria-invalid={fieldState.invalid}
-                />
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      id="dob"
+                      type="button"
+                      variant="outline"
+                      className="w-full justify-start text-left font-normal"
+                      aria-invalid={fieldState.invalid}
+                    >
+                      {field.value
+                        ? getDate(field.value, "yyyy/MM/dd")
+                        : "Select date of birth"}
+                    </Button>
+                  </DropdownMenuTrigger>
+
+                  <DropdownMenuContent align="start" className="min-w-62">
+                    <Calendar
+                      mode="single"
+                      captionLayout="dropdown"
+                      selected={field.value ? new Date(field.value) : undefined}
+                      onSelect={(selectedDate) => {
+                        if (selectedDate) {
+                          field.onChange(getDate(selectedDate, "yyyy-MM-dd"));
+                        }
+                      }}
+                      disabled={{ after: new Date() }}
+                      showWeekNumber
+                    />
+                  </DropdownMenuContent>
+                </DropdownMenu>
+
                 {fieldState.invalid && (
                   <FieldError errors={[fieldState.error]} />
                 )}

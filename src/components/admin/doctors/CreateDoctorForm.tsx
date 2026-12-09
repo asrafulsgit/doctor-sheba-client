@@ -15,6 +15,15 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { Combobox } from "@/components/ui/combobox";
 import { useSpecialties } from "@/lib/hooks/UseSpecialty";
+import { useRouter } from "next/navigation";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { GENDER_OPTIONS } from "@/constants/patient/data";
 
 export const doctorFormSchema = z.object({
   name: z.string().trim().min(1, "Full name is required"),
@@ -49,6 +58,7 @@ export const doctorFormSchema = z.object({
 export type DoctorFormValues = z.infer<typeof doctorFormSchema>;
 
 const CreateDoctorForm = () => {
+  const router = useRouter();
   const form = useForm<DoctorFormValues>({
     resolver: zodResolver(doctorFormSchema),
     defaultValues: {
@@ -68,12 +78,13 @@ const CreateDoctorForm = () => {
   const { mutate: doctorRegister, isPending } = useDoctorRegister();
   const { data, isLoading, isError, error } = useSpecialties();
   const specialties = data?.data;
-  
+
   function onSubmit(data: DoctorFormValues) {
     doctorRegister(data, {
       onSuccess: () => {
         toast.success("Doctor created successfully");
         form.reset();
+        router.push("/admin/doctors");
       },
       onError: (error) => {
         toast.error(error.message || "Error while creating doctor!");
@@ -170,19 +181,18 @@ const CreateDoctorForm = () => {
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid}>
               <FieldLabel htmlFor="gender">Gender</FieldLabel>
-              <select
-                {...field}
-                id="gender"
-                value={field.value ?? ""}
-                aria-invalid={fieldState.invalid}
-                className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"
-              >
-                <option value="" disabled>
-                  Select gender
-                </option>
-                <option value="MALE">Male</option>
-                <option value="FEMALE">Female</option>
-              </select>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <SelectTrigger id="gender" aria-invalid={fieldState.invalid}>
+                  <SelectValue placeholder="Select" />
+                </SelectTrigger>
+                <SelectContent>
+                  {GENDER_OPTIONS.map((g) => (
+                    <SelectItem key={g} value={g}>
+                      {g.charAt(0) + g.slice(1).toLowerCase()}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}

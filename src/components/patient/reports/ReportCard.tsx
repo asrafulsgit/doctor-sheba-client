@@ -6,7 +6,8 @@ import { CustomAlertDialog } from "@/hooks/useDialog";
 import { useDeleteMedicalReport } from "@/lib/hooks/useMedicalReport";
 import { IMedicalReport } from "@/types/medical-report";
 import { format } from "date-fns";
-import { Download, FlaskConical, Trash2 } from "lucide-react";
+import { Download, Eye, FlaskConical, Trash2 } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -48,15 +49,12 @@ const ReportCard = ({ report }: { report: IMedicalReport }) => {
           {format(new Date(report.createdAt), "dd MMM yyyy")}
         </p>
         <div className="mt-3 flex gap-2">
-          <Button
-            size="sm"
-            variant="outline"
-            className="flex-1"
-            onClick={() => downloader(report.reportLink,`${report.reportName} - ${report.id}`)}
-          >
-            <Download className="h-4 w-4" />
-            Download
-          </Button>
+          <Link className="w-full" href={report.reportLink} target="_blank">
+            <Button size="sm" variant="outline" className="flex-1 w-full">
+              <Eye className="h-4 w-4" />
+              Open
+            </Button>
+          </Link>
           <Button
             size="sm"
             variant="ghost"

@@ -1,7 +1,7 @@
 import { Reveal, Stagger } from "../../shared/Reveal";
 import SpecialtyCard from "@/components/shared/SpecialtyCard";
 import { api } from "@/lib/api/api-client";
-import { ISpecialty, Specialty } from "@/types/specialties";
+import { Specialty } from "@/types/specialties";
 import { ApiResponse } from "@/types/api-response";
 import { EmptyState } from "@/components/shared/PageState";
 

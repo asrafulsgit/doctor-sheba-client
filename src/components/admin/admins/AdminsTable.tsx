@@ -90,7 +90,7 @@ const AdminsTable = ({ onEdit, onToggleStatus }: AdminsTableProps) => {
                   </span>
                 </TableCell>
                 <TableCell className="text-muted-foreground">
-                  {admin.admin.contactNumber || "N/A"}
+                  {admin.admin.contactNumber || "-"}
                 </TableCell>
                 <TableCell>
                   <StatusBadge status={admin.status} />

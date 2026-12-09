@@ -1,3 +1,4 @@
+import { EmptyState } from "@/components/shared/PageState";
 import { StatusBadge } from "@/components/ui/badge";
 import {
   Table,
@@ -19,6 +20,9 @@ const RecentAppointmentsTable = ({
 }: {
   appointments: IAppointment[];
 }) => {
+  if (!appointments.length) {
+    return <EmptyState title={"No recent appointments found"} />;
+  }
   return (
     <section className="rounded-2xl border border-border bg-card p-3 sm:p-6 shadow-soft">
       <div className="flex items-center justify-between">

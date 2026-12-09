@@ -29,8 +29,8 @@ const Login = () => {
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: "patient@gmail.com",
-      password: "Patient@@11",
+      email: "asrafulislam.dev23@gmail.com",
+      password: "Hello123@@",
     },
   });
   const { mutate: login, isPending } = useLogin();
@@ -40,13 +40,13 @@ const Login = () => {
   const handleRole = (role: UserRole) => {
     if (role === "PATIENT")
       form.reset({
-        password: "Patient@@11",
-        email: "patient@gmail.com",
+        password: "Hello123@@",
+        email: "asrafulislam.dev23@gmail.com",
       });
     if (role === "DOCTOR")
       form.reset({
-        password: "arif123",
-        email: "arif.hossain@gmail.com",
+        password: "Doctor123@@",
+        email: "sourob2356@gmail.com",
       });
     if (role === "ADMIN")
       form.reset({
@@ -75,7 +75,8 @@ const Login = () => {
               return;
             }
           } catch {
-            // Invalid redirect values fall back to the home page.
+            toast.error("Login failed, please try again");
+            router.push("/auth/login");
           }
         }
 

@@ -101,7 +101,7 @@ const FilterContent = () => {
       <Button
         variant="outline"
         onClick={clearQuery}
-        className="self-start text-muted-foreground"
+        className="self-start text-muted-foreground w-full"
       >
         Reset Filters
       </Button>

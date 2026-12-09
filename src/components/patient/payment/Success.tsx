@@ -65,12 +65,12 @@ const PaymentSuccess = () => {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-3xl px-4 py-6 sm:py-16 sm:px-6 lg:px-8">
       <div className="text-center">
         <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-success-soft text-success-one">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h1 className="mt-5 text-3xl font-semibold tracking-tight text-foreground">
+        <h1 className="mt-3 sm:mt-5 text-3xl font-semibold tracking-tight text-foreground">
           Payment successful
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">

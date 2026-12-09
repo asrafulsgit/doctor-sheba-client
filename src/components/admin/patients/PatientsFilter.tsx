@@ -45,10 +45,10 @@ const PatientsFilter = () => {
         value={isDeleted ?? "all"}
         onValueChange={(value) => setQuery("isDeleted", value)}
       >
-        <SelectTrigger className="w-30" id="isDeleted">
+        <SelectTrigger className="w-20" id="isDeleted">
           <SelectValue placeholder="All" />
         </SelectTrigger>
-        <SelectContent>
+        <SelectContent className="min-w-0 max-w-20">
           <SelectItem value="all" disabled>
             All
           </SelectItem>

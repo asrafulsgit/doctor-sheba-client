@@ -199,13 +199,13 @@ const PatientRow = memo(function PatientRow({
           href={`/admin/patients/${patient.id}`}
           className="flex items-center gap-3 text-left"
         >
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
+          <div className="grid h-10 w-10 place-items-center rounded-full overflow-hidden bg-primary-soft text-primary">
             {patient.profilePhoto ? (
               <Image
                 src={patient.profilePhoto ?? ""}
                 alt="Profile"
-                className="h-full w-full rounded-2xl object-cover"
-                width={38}
+                className="h-full w-full rounded-full object-cover"
+                width={40}
                 height={40}
               />
             ) : (
@@ -221,8 +221,8 @@ const PatientRow = memo(function PatientRow({
         </Link>
       </TableCell>
       <TableCell className="text-muted-foreground">
-        {patient?.patientHealthData?.dateOfBirth || "N/A"} ·{" "}
-        {patient?.patientHealthData?.gender === "MALE" ? "Male" : "Female"}
+        {patient?.patientHealthData?.dateOfBirth || "-"} /{" "}
+        {patient?.patientHealthData?.gender === "MALE" ? "Male" : "-"}
       </TableCell>
       <TableCell className="text-muted-foreground">
         {patient?.patientHealthData?.bloodGroup && (
@@ -232,7 +232,7 @@ const PatientRow = memo(function PatientRow({
         )}
       </TableCell>
       <TableCell className="text-muted-foreground">
-        {patient.contactNumber ?? "N/A"}
+        {patient.contactNumber ?? "-"}
       </TableCell>
       <TableCell className="text-muted-foreground">
         {patient?.appointments[0]?.schedule.startDateTime
@@ -240,7 +240,7 @@ const PatientRow = memo(function PatientRow({
               patient.appointments[0].schedule.startDateTime,
               "dd MMM yyyy",
             )
-          : "N/A"}
+          : "-"}
       </TableCell>
       <TableCell className="font-medium">
         {patient._count.appointments}

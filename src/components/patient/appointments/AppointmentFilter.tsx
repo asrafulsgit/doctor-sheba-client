@@ -79,8 +79,8 @@ const AppointmentFilter = () => {
 
 const FilterContent = () => {
   const { setQuery, getQuery, clearQuery } = useQueryManager();
-  const [startDate, setStartDate] = useState<Date | undefined>(new Date());
-  const [endDate, setEndDate] = useState<Date | undefined>(new Date());
+  const [startDate, setStartDate] = useState<Date | undefined>(undefined);
+  const [endDate, setEndDate] = useState<Date | undefined>(undefined);
   return (
     <div className="flex flex-col md:flex-row gap-3">
       <div className="flex flex-col md:flex-row gap-3">
@@ -114,8 +114,8 @@ const FilterContent = () => {
         <div className="flex gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="text-muted-foreground">
-                Start Date
+              <Button variant="outline" className="text-muted-foreground w-full">
+                {startDate ? getDate(startDate, "yyyy/MM/dd") : "Start Date"}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="min-w-62">
@@ -127,14 +127,15 @@ const FilterContent = () => {
                   setQuery("startDate", getDate(selectedDate, "yyyy-MM-dd"));
                   setStartDate(selectedDate);
                 }}
+                disabled={endDate ? { after: endDate } : undefined}
                 showWeekNumber
               />
             </DropdownMenuContent>
           </DropdownMenu>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="text-muted-foreground">
-                End Date
+              <Button variant="outline" className="w-full text-muted-foreground">
+                {endDate ? getDate(endDate, "yyyy/MM/dd") : "End Date"}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="min-w-62">
@@ -153,7 +154,11 @@ const FilterContent = () => {
           </DropdownMenu>
         </div>
       </div>
-      <Button variant="outline" onClick={clearQuery} className="self-start text-muted-foreground">
+      <Button
+        variant="outline"
+        onClick={clearQuery}
+        className="self-start text-muted-foreground w-full"
+      >
         Reset Filters
       </Button>
     </div>

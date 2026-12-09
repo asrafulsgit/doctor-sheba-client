@@ -88,13 +88,13 @@ const PatientRecordTable = () => {
                     href={`/doctor/patients/${patient.id}`}
                     className="flex items-center gap-3 text-left"
                   >
-                    <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary-soft text-primary">
+                    <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-primary-soft text-primary">
                       {patient.profilePhoto ? (
                         <Image
                           src={patient.profilePhoto ?? ""}
                           alt="Profile"
-                          className="h-full w-full rounded-2xl object-cover"
-                          width={38}
+                          className="h-full w-full rounded-full object-cover"
+                          width={40}
                           height={40}
                         />
                       ) : (

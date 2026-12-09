@@ -83,7 +83,7 @@ const AppointmentTable = () => {
             {appointments.map((app) => (
               <TableRow key={app.id}>
                 <TableCell className="flex gap-2">
-                  <div className="grid h-10 w-10 place-items-center rounded-full bg-primary-soft text-primary">
+                  <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-full bg-primary-soft text-primary">
                     {app.patient.profilePhoto ? (
                       <Image
                         src={app.patient.profilePhoto ?? ""}

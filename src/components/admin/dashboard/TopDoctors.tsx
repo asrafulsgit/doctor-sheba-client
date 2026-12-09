@@ -3,6 +3,7 @@ import { Star } from "lucide-react";
 import Image from "next/image";
 
 const TopDoctors = ({ doctors }: { doctors: IDoctor[] }) => {
+  if (!doctors.length) return;
   return (
     <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
       <h2 className="text-base font-semibold text-foreground">

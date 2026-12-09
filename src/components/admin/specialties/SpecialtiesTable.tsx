@@ -20,6 +20,7 @@ import { memo } from "react";
 import { usePageGuard, usePagination } from "@/hooks/usePagination";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { SpecialtyFilters } from "@/lib/query/query-keys";
+import { formatReference } from "@/helpers/formatReference";
 
 type SpecialtiesTableProps = {
   onEdit: (specialty: Specialty) => void;
@@ -88,7 +89,7 @@ const SpecialtiesTable = ({ onEdit, onDelete }: SpecialtiesTableProps) => {
                     </span>
                   </TableCell>
                   <TableCell className="font-mono text-xs text-muted-foreground">
-                    {specialty.id}
+                    {formatReference(specialty.id,13)}
                   </TableCell>
                   <TableCell className="text-right">
                     <div className="inline-flex items-center justify-end gap-1">

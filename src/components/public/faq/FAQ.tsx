@@ -1,40 +1,9 @@
-// seo optimization
-// export const Route = createFileRoute("/faq")({
-//   head: () => ({
-//     meta: [
-//       { title: "Healthcare FAQ | DoctorSheba" },
-//       {
-//         name: "description",
-//         content:
-//           "Answers about appointments, cancellations, and DoctorSheba services.",
-//       },
-//       { property: "og:title", content: "Healthcare FAQ | DoctorSheba" },
-//       {
-//         property: "og:description",
-//         content:
-//           "Answers about appointments, cancellations, and DoctorSheba services.",
-//       },
-//       { property: "og:url", content: "/faq" },
-//     ],
-//     links: [{ rel: "canonical", href: "/faq" }],
-//     scripts: [
-//       {
-//         type: "application/ld+json",
-//         children: JSON.stringify({
-//           "@context": "https://schema.org",
-//           "@type": "FAQPage",
-//           mainEntity: faqs.map((item) => ({
-//             "@type": "Question",
-//             name: item.question,
-//             acceptedAnswer: { "@type": "Answer", text: item.answer },
-//           })),
-//         }),
-//       },
-//     ],
-//   }),
-// });
-
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { PublicPageHeader } from "../PublicPageHeader";
 
 const FAQ = () => {

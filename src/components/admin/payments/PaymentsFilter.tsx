@@ -128,6 +128,7 @@ const FilterContent = () => {
                   setQuery("startDate", getDate(selectedDate, "yyyy-MM-dd"));
                   setStartDate(selectedDate);
                 }}
+                disabled={endDate ? { after: endDate } : undefined}
                 showWeekNumber
               />
             </DropdownMenuContent>
@@ -160,7 +161,7 @@ const FilterContent = () => {
       <Button
         variant="outline"
         onClick={clearQuery}
-        className="self-start text-muted-foreground"
+        className="self-start text-muted-foreground w-full"
       >
         Reset Filters
       </Button>

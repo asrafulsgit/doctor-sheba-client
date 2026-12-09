@@ -96,7 +96,7 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
               </Link>
             </div>
             <div className="flex items-center gap-3">
-              <div className="hidden flex-col items-end text-right sm:flex">
+              <div className="hidden flex-col items-end justify-center text-right sm:flex">
                 <span className="font-semibold text-foreground">
                   {user?.name}
                 </span>
@@ -104,19 +104,19 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
                   {roleLabel(user?.role)}
                 </span>
               </div>
-              <div className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
-                {user?.profilePhoto ? (
-                  <Image
-                    src={user.profilePhoto ?? ""}
-                    alt="Profile"
-                    className="h-full w-full rounded-2xl object-cover"
-                    width={36}
-                    height={36}
-                  />
-                ) : (
-                  <span>{user?.name?.charAt(0).toUpperCase()}</span>
-                )}
-              </div>
+              <div className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-primary-soft text-sm font-semibold text-primary">
+  {user?.profilePhoto ? (
+    <Image
+      src={user.profilePhoto}
+      alt="Profile"
+      className="h-full w-full rounded-full object-cover"
+      width={36}
+      height={36}
+    />
+  ) : (
+    <span>{user?.name?.charAt(0).toUpperCase()}</span>
+  )}
+</div>
               <Button
                 variant="ghost"
                 size="icon"

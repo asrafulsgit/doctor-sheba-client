@@ -14,14 +14,16 @@ const DoctorReviews = () => {
   const allQueries: IReviewFilter = getAllQueries();
   const { data, isLoading, isError, error } = useMyReviews(allQueries);
   const reviewData = data?.data;
-  const reviews = reviewData?.reviews;
+  const reviews = reviewData?.reviews ?? [];
   if (isLoading) return <ReviewsSkeleton />;
   if (!reviewData || isError) {
     return (
       <EmptyState
         title={isError ? "Unable to load reviews" : "Reviews not found"}
         description={
-          isError ? error.message : "When you have reviews, they'll show up here."
+          isError
+            ? error.message
+            : "When you have reviews, they'll show up here."
         }
       />
     );
@@ -56,9 +58,14 @@ const DoctorReviews = () => {
             All reviews
           </h2>
           <ul className="mt-4 space-y-3 lg:overflow-y-auto lg:pr-1">
-            {reviews?.map((r) => (
-              <ReviewCard review={r} key={r.id} />
-            ))}
+            {reviews.length > 0 ? (
+              reviews?.map((r) => <ReviewCard review={r} key={r.id} />)
+            ) : (
+              <EmptyState
+              title=""
+                description={"When you have reviews, they'll show up here."}
+              />
+            )}
           </ul>
         </section>
       </div>

@@ -1,6 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
@@ -15,15 +22,44 @@ import {
 import { getDate } from "@/helpers/getDate";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { format } from "date-fns";
+import { Filter } from "lucide-react";
 import { useState } from "react";
 
 const DoctorSchedulesFilter = () => {
+  return (
+    <>
+      <div className="flex gap-2 sm:hidden">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline" size={"icon"}>
+              <Filter />
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-md">
+            <DialogHeader>
+              <DialogTitle>Filters</DialogTitle>
+            </DialogHeader>
+            <FilterContent />
+          </DialogContent>
+        </Dialog>
+      </div>
+      <div
+        className="hidden sm:flex sm:items-center 
+        gap-2 sm:gap-3"
+      >
+        <FilterContent />
+      </div>
+    </>
+  );
+};
+
+const FilterContent = () => {
   const { setQuery, getQuery, clearQuery } = useQueryManager();
-  const [startDate, setStartDate] = useState<Date | undefined>(new Date());
+  const [startDate, setStartDate] = useState<Date | undefined>(undefined);
   const [endDate, setEndDate] = useState<Date | undefined>(undefined);
   return (
     <>
-      <div className="flex gap-3">
+      <div className="flex gap-2 sm:gap-3 ">
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="text-muted-foreground w-full">
@@ -39,7 +75,7 @@ const DoctorSchedulesFilter = () => {
                 setQuery("startDate", getDate(selectedDate, "yyyy-MM-dd"));
                 setStartDate(selectedDate);
               }}
-              disabled={{ before: new Date() }}
+              disabled={endDate ? { after: endDate } : undefined}
               showWeekNumber
             />
           </DropdownMenuContent>
@@ -80,7 +116,11 @@ const DoctorSchedulesFilter = () => {
         </SelectContent>
       </Select>
 
-      <Button variant="outline" onClick={clearQuery} className="self-start text-muted-foreground">
+      <Button
+        variant="outline"
+        onClick={clearQuery}
+        className="self-start text-muted-foreground"
+      >
         Reset Filters
       </Button>
     </>

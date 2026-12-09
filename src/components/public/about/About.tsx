@@ -26,7 +26,7 @@ const aboutItems = [
   {
     icon: ShieldCheck,
     title: "Trust by design",
-    text: "Role-aware access and purposeful healthcare UX.",
+    text: "Role-aware access and purposeful doctor sheba UX.",
   },
 ];
 
@@ -62,7 +62,7 @@ const About = () => {
             </h2>
             <p className="mt-5 text-lg leading-8 text-muted-foreground">
               Our vision is an environment where patients, doctors, and
-              healthcare teams can work together with clarity, trust, and
+              DoctorSheba teams can work together with clarity, trust, and
               appropriate access.
             </p>
           </Reveal>

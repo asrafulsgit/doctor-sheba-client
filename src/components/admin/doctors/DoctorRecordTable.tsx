@@ -70,12 +70,12 @@ const DoctorRow = memo(function DoctorRow({
           href={`/doctors/${doctor.id}`}
           className="flex items-center gap-3 text-left"
         >
-          <div className="grid h-9 w-9 place-items-center rounded-xl bg-primary-soft text-primary">
+          <div className="grid h-9 w-9 place-items-center overflow-hidden rounded-full bg-primary-soft text-primary">
             {doctor.profilePhoto ? (
               <Image
                 src={doctor.profilePhoto}
                 alt="Profile"
-                className="h-full w-full rounded-2xl object-cover"
+                className="h-full w-full rounded-full object-cover"
                 width={36}
                 height={36}
               />

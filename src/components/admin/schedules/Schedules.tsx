@@ -20,7 +20,7 @@ const AdminSchedules = () => {
       />
 
       <div className="flex flex-wrap gap-3 justify-between items-center mb-3">
-        <div className="flex gap-3 flex-wrap">
+        <div className="flex flex-wrap">
           <DoctorSchedulesFilter />
         </div>
         <Button onClick={() => setOpen(true)}>
@@ -30,13 +30,13 @@ const AdminSchedules = () => {
 
       <SchedulesTable />
 
-      <CustomDialog
+      {open && <CustomDialog
         open={open}
         onOpenChange={setOpen}
         title="Appointment details"
       >
         <CreateSchedule setOpen={() => setOpen(false)} />
-      </CustomDialog>
+      </CustomDialog>}
     </>
   );
 };

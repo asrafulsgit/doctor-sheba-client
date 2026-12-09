@@ -147,7 +147,7 @@ const FilterContent = () => {
           </DropdownMenu>
         </div>
       </div>
-      <Button variant="outline" onClick={clearQuery} className="self-start text-muted-foreground">
+      <Button variant="outline" onClick={clearQuery} className="w-full self-start text-muted-foreground">
         Reset Filters
       </Button>
     </div>

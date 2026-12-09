@@ -13,7 +13,7 @@ const layout = ({ children }: { children: React.ReactNode }) => {
         </Link>
         <div>
           <h2 className="text-4xl font-bold tracking-tight">
-            Healthcare,
+            DoctorSheba,
             <br />
             on your schedule.
           </h2>

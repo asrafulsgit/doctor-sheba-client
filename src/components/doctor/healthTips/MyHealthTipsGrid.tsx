@@ -49,13 +49,6 @@ const MyHealthTipsGrid = ({
           Share useful health advice with your patients by publishing your first
           health tip.
         </p>
-
-        <Button asChild className="mt-5">
-          <Link href="/doctor/health-tips/create">
-            <Plus className="mr-2 h-4 w-4" />
-            Create your first tip
-          </Link>
-        </Button>
       </div>
     );
   }
