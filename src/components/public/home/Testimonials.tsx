@@ -1,27 +1,6 @@
-import React from "react";
+import { TESTIMONIALS } from "@/constants/testimonials";
 import { Reveal, Stagger } from "../../shared/Reveal";
 import { Quote, Star } from "lucide-react";
-
-const TESTIMONIALS = [
-  {
-    name: "Ayesha R.",
-    role: "Patient — Dhaka",
-    quote:
-      "I booked a cardiology appointment in under a minute. The doctor was wonderful and the prescription was on my dashboard instantly.",
-  },
-  {
-    name: "Dr. Imran H.",
-    role: "Orthopedic Surgeon",
-    quote:
-      "Managing my schedule and patient records is finally simple. DoctorSheba just gets out of the way.",
-  },
-  {
-    name: "Mahin K.",
-    role: "Patient — Chattogram",
-    quote:
-      "I used to spend half a day at the hospital. Now everything from booking to prescriptions is on my phone.",
-  },
-];
 
 const Testimonials = () => {
   return (

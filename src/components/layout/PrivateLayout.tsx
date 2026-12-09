@@ -43,7 +43,7 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
         toast.success("Logged out successfully", {
           id: toastId,
         });
-        router.push("/auth/login");
+        router.replace("/auth/login");
       },
 
       onError: (error) => {
@@ -105,18 +105,18 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
                 </span>
               </div>
               <div className="grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-primary-soft text-sm font-semibold text-primary">
-  {user?.profilePhoto ? (
-    <Image
-      src={user.profilePhoto}
-      alt="Profile"
-      className="h-full w-full rounded-full object-cover"
-      width={36}
-      height={36}
-    />
-  ) : (
-    <span>{user?.name?.charAt(0).toUpperCase()}</span>
-  )}
-</div>
+                {user?.profilePhoto ? (
+                  <Image
+                    src={user.profilePhoto}
+                    alt="Profile"
+                    className="h-full w-full rounded-full object-cover"
+                    width={36}
+                    height={36}
+                  />
+                ) : (
+                  <span>{user?.name?.charAt(0).toUpperCase()}</span>
+                )}
+              </div>
               <Button
                 variant="ghost"
                 size="icon"

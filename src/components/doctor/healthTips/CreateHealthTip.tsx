@@ -40,7 +40,7 @@ const CreateHealthTip = () => {
       onSuccess: () => {
         toast.success("Health tip created successfully");
         form.reset()
-        navigate.push("/docto/health-tips")
+        navigate.push("/doctor/health-tips")
       },
       onError: (error) => {
         toast.error(error.message || "Failed to create health tip");
