@@ -123,7 +123,6 @@ const Booking = () => {
                 doctorAppointmentFee={doctor?.appointmentFee || 0}
                 doctorName={doctor?.name || ""}
                 doctorId={doctorId}
-                selectedDate={selectedDate}
                 back={back}
               />
             )}

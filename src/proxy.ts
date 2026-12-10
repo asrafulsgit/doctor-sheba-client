@@ -127,8 +127,6 @@ function redirectToLogin(
   return buildRedirect(request, loginUrl.toString(), sourceResponse);
 }
 
-// Redirect helper — preserves security headers
-
 function buildRedirect(
   request: NextRequest,
   destination: string,
@@ -138,7 +136,6 @@ function buildRedirect(
 
   const redirectResponse = NextResponse.redirect(url);
 
-  // Copy security headers + request ID onto the redirect response
   sourceResponse.headers.forEach((value, key) => {
     redirectResponse.headers.set(key, value);
   });

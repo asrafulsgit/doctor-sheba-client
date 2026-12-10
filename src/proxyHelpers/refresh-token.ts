@@ -1,11 +1,9 @@
-"use server";
 import { NextResponse } from "next/server";
 import { COOKIE_NAMES } from "./config";
 
 const REFRESH_ENDPOINT = `${process.env.NEXT_PUBLIC_API_URL}/auth/refresh-token`;
 
 //  Attempt token refresh
-
 export async function attemptTokenRefresh(
   token: string,
 ): Promise<{ success: boolean; cookies?: string[] }> {

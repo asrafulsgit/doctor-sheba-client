@@ -1,12 +1,11 @@
 "use client";
 import { AlertDialogAction } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
-import { downloader } from "@/helpers/downloader";
 import { CustomAlertDialog } from "@/hooks/useDialog";
 import { useDeleteMedicalReport } from "@/lib/hooks/useMedicalReport";
 import { IMedicalReport } from "@/types/medical-report";
 import { format } from "date-fns";
-import { Download, Eye, FlaskConical, Trash2 } from "lucide-react";
+import { Eye, FlaskConical, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";

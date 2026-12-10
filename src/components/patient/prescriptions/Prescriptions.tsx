@@ -1,4 +1,3 @@
-"use client";
 import DashboardHeader from "@/components/shared/DashboardHeader";
 import PrescriptionGrid from "./PrescriptionGrid";
 

@@ -3,16 +3,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 const PaymentSuccessSkeleton = () => {
   return (
     <section className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 animate-pulse">
-      {/* Header */}
+      
       <div className="text-center">
         <Skeleton className="mx-auto h-16 w-16 rounded-full" />
         <Skeleton className="mx-auto mt-5 h-8 w-72" />
         <Skeleton className="mx-auto mt-3 h-4 w-96 max-w-full" />
       </div>
 
-      {/* Cards */}
+      
       <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {/* Appointment Card */}
+        
         <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <Skeleton className="h-4 w-36" />
 
@@ -29,7 +29,7 @@ const PaymentSuccessSkeleton = () => {
           </div>
         </div>
 
-        {/* Payment Card */}
+        
         <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <Skeleton className="h-4 w-28" />
 
@@ -47,7 +47,7 @@ const PaymentSuccessSkeleton = () => {
         </div>
       </div>
 
-      {/* Buttons */}
+ 
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Skeleton className="h-10 w-40 rounded-md" />
         <Skeleton className="h-10 w-40 rounded-md" />

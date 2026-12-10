@@ -1,29 +1,5 @@
-import React from "react";
+import { SERVICES } from "@/constants/services";
 import { Reveal, Stagger } from "../../shared/Reveal";
-import { CalendarCheck2, FileText, Pill, Video } from "lucide-react";
-
-const serviceItems = [
-  {
-    icon: Video,
-    title: "Video Consultation",
-    text: "Talk to doctors over secure HD video calls.",
-  },
-  {
-    icon: Pill,
-    title: "Digital Prescriptions",
-    text: "Receive and refill prescriptions instantly.",
-  },
-  {
-    icon: FileText,
-    title: "Medical Records",
-    text: "All your reports and history, in one timeline.",
-  },
-  {
-    icon: CalendarCheck2,
-    title: "Smart Reminders",
-    text: "Never miss an appointment or medication dose.",
-  },
-];
 
 const Services = () => {
   return (
@@ -39,7 +15,7 @@ const Services = () => {
           </p>
         </Reveal>
         <Stagger className="mt-8 sm:mt-12 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {serviceItems.map((s) => {
+          {SERVICES.map((s) => {
             const Icon = s.icon;
             return (
               <div

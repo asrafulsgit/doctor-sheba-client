@@ -3,7 +3,6 @@ import {
   ArrowLeft,
   Briefcase,
   CalendarDays,
-  Clock3,
   Eye,
   GraduationCap,
   MapPin,

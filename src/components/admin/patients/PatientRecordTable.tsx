@@ -9,8 +9,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import Image from "next/image";
-import Link from "next/link";
-import { bloodGroupLabels } from "@/constants/patient/data";
+import Link from "next/link"; 
 import { Button } from "@/components/ui/button";
 import { Eye, MoreHorizontal, Power } from "lucide-react";
 import { getDate } from "@/helpers/getDate";
@@ -36,6 +35,7 @@ import {
 import { StatusBadge } from "@/components/ui/badge";
 import { usePageGuard, usePagination } from "@/hooks/usePagination";
 import Pager from "@/components/shared/Pagination";
+import { bloodGroupLabels } from "@/constants/patient";
 
 const headers = [
   "PATIENT",

@@ -10,19 +10,15 @@ export function DoctorProfileSkeleton() {
             <Skeleton className="h-24 w-24 rounded-2xl" />
 
             <div className="flex-1">
-              {/* Specialities */}
               <div className="flex flex-wrap gap-2">
                 <Skeleton className="h-6 w-20 rounded-full" />
                 <Skeleton className="h-6 w-24 rounded-full" />
               </div>
 
-              {/* Name */}
               <Skeleton className="mt-3 h-10 w-72" />
 
-              {/* Designation */}
               <Skeleton className="mt-2 h-5 w-56" />
 
-              {/* Stats */}
               <div className="mt-5 flex flex-wrap gap-6">
                 <Skeleton className="h-5 w-36" />
                 <Skeleton className="h-5 w-28" />
@@ -37,9 +33,7 @@ export function DoctorProfileSkeleton() {
 
       {/* Body */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:grid lg:grid-cols-3 lg:gap-10 lg:px-8">
-        {/* Left */}
         <div className="space-y-8 lg:col-span-2">
-          {/* About */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
             <Skeleton className="h-6 w-24" />
 
@@ -51,7 +45,6 @@ export function DoctorProfileSkeleton() {
             </div>
           </div>
 
-          {/* Credentials */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
             <Skeleton className="h-6 w-36" />
 
@@ -72,7 +65,6 @@ export function DoctorProfileSkeleton() {
             </div>
           </div>
 
-          {/* Reviews */}
           <div className="rounded-2xl border border-border bg-card p-6 shadow-soft">
             <div className="flex items-center justify-between">
               <Skeleton className="h-6 w-40" />
@@ -100,7 +92,6 @@ export function DoctorProfileSkeleton() {
           </div>
         </div>
 
-        {/* Right Sidebar */}
         <aside className="mt-8 lg:mt-0">
           <div className="sticky top-24 rounded-2xl border border-border bg-card p-6 shadow-soft">
             <Skeleton className="h-9 w-36" />

@@ -1,7 +1,5 @@
-import { Button } from "@/components/ui/button";
 import { IHealthTip } from "@/types/health-tips";
-import { FileText, Plus } from "lucide-react";
-import Link from "next/link";
+import { FileText } from "lucide-react";
 import HealthTipCard from "./HealthTipCard";
 import { EmptyState } from "@/components/shared/PageState";
 import MyHealthTipSkeleton from "./MyHealthTipSkeleton";

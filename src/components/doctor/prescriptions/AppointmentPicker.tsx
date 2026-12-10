@@ -1,11 +1,11 @@
-
+"use client";
 import { getDate } from "@/helpers/getDate";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { useMyAppointments } from "@/lib/hooks/useAppointment";
 import { AppointmentFilters } from "@/lib/query/query-keys";
 import { IAppointment } from "@/types/appointment";
 import { IPatient } from "@/types/patient";
-import { CalendarClock,  Mail, Phone,  } from "lucide-react";
+import { CalendarClock, Mail, Phone } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import PrescriptionFilter from "./PrescriptionFilter";
@@ -133,7 +133,10 @@ function PatientRow({
 
 const PatientRowSkeleton = () => {
   return Array.from({ length: 3 }).map((_, index) => (
-    <div key={index} className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3">
+    <div
+      key={index}
+      className="flex w-full items-center gap-3 rounded-lg border border-border bg-card p-3"
+    >
       <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
 
       <div className="min-w-0 flex-1 space-y-2">

@@ -1,24 +1,5 @@
-import React from "react";
+import { WHYDOCTORSHEBA } from "@/constants/whyDoctorSheba";
 import { Reveal, Stagger } from "../../shared/Reveal";
-import { Clock, HeartPulse, ShieldCheck } from "lucide-react";
-
-const whyDoctorShebaCardItems = [
-  {
-    icon: Clock,
-    title: "No more waiting",
-    text: "Skip queues with online booking and clear time slots.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Secure records",
-    text: "Your medical data is encrypted and access-controlled.",
-  },
-  {
-    icon: HeartPulse,
-    title: "Centralized care",
-    text: "Appointments, prescriptions and reports — one place.",
-  },
-];
 
 const WhyDoctorSheba = () => {
   return (
@@ -34,7 +15,7 @@ const WhyDoctorSheba = () => {
           </p>
         </Reveal>
         <Stagger className="mt-8 sm:mt-12 grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {whyDoctorShebaCardItems.map((f) => {
+          {WHYDOCTORSHEBA.map((f) => {
             const Icon = f.icon;
             return (
               <div

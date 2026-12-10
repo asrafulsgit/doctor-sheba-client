@@ -1,16 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  Banknote,
-  CalendarDays,
-  CheckCircle2,
-  Clock,
-  Eye,
-  Stethoscope,
-  Video,
-  X,
-} from "lucide-react";
+import { CalendarDays, CheckCircle2, Clock, Eye, Video, X } from "lucide-react";
 import { ReactNode, useState } from "react";
 import { AppointmentStatus, IAppointment } from "@/types/appointment";
 import { CustomAlertDialog, CustomDialog } from "@/hooks/useDialog";

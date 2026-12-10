@@ -1,3 +1,4 @@
+"use client"
 import { Calendar, Clock, Stethoscope, Video } from "lucide-react";
 import { format } from "date-fns";
 import { StatusBadge } from "@/components/ui/badge";

@@ -1,34 +1,6 @@
-import {
-  Building2,
-  HeartHandshake,
-  ShieldCheck,
-  Stethoscope,
-} from "lucide-react";
 import { PublicPageHeader } from "../PublicPageHeader";
 import { Reveal } from "@/components/shared/Reveal";
-
-const aboutItems = [
-  {
-    icon: HeartHandshake,
-    title: "Patient-centered",
-    text: "Clear language and accessible journeys for people of all ages.",
-  },
-  {
-    icon: Stethoscope,
-    title: "Doctor-connected",
-    text: "Discovery that highlights relevant professional information.",
-  },
-  {
-    icon: Building2,
-    title: "Care organized",
-    text: "One structured platform for the healthcare journey.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Trust by design",
-    text: "Role-aware access and purposeful doctor sheba UX.",
-  },
-];
+import { ABOUTUS } from "@/constants/about";
 
 const About = () => {
   return (
@@ -68,7 +40,7 @@ const About = () => {
           </Reveal>
         </div>
         <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {aboutItems.map((item) => (
+          {ABOUTUS.map((item) => (
             <div key={item.title} className="border-t-2 border-primary py-6">
               <item.icon className="size-6 text-primary" />
               <h3 className="mt-4 text-lg font-semibold text-foreground">

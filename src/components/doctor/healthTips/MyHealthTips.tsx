@@ -12,8 +12,6 @@ import {
   useMyHealthTips,
   useUpdateHealthTip,
 } from "@/lib/hooks/useHealthTip";
-import MyHealthTipSkeleton from "./MyHealthTipSkeleton";
-
 import MyHealthTipsGrid, { type PublishTarget } from "./MyHealthTipsGrid";
 import { usePageGuard, usePagination } from "@/hooks/usePagination";
 import Pager from "@/components/shared/Pagination";

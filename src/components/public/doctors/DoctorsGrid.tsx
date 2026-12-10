@@ -18,7 +18,7 @@ const DoctorsGrid = () => {
   const meta = data?.meta;
 
   const isRedirecting = usePageGuard(meta, pagination);
-  if (isLoading) {
+  if (isLoading || isRedirecting) {
     return (
       <div className="grid min-h-117.5 gap-6 sm:grid-cols-2 xl:grid-cols-3">
         <DoctorCardSkeleton rows={3} />

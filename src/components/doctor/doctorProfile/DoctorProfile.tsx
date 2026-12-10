@@ -2,7 +2,6 @@
 import { Reveal } from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
 import {
-  ArrowRight,
   Award,
   Briefcase,
   MapPin,

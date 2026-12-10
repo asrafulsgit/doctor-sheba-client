@@ -1,11 +1,9 @@
 "use client";
-"use client";
 
 import { useState } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 import DashboardHeader from "@/components/shared/DashboardHeader";
 import useQueryManager from "@/hooks/UseQueryManager";
-import { PaymentFilters, queryKeys } from "@/lib/query/query-keys";
+import { PaymentFilters } from "@/lib/query/query-keys";
 import { useGetRefunds, usePatientPayments } from "@/lib/hooks/usePayment";
 import RowSkeleton, {
   StatsSkeleton,

@@ -1,4 +1,4 @@
-import { bloodGroupLabels } from "@/constants/patient/data";
+import { bloodGroupLabels } from "@/constants/patient";
 import { getDate } from "@/helpers/getDate";
 import { IDoctor } from "@/types/doctors";
 import { IHealthProfile } from "@/types/patient";

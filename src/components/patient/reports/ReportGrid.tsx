@@ -1,7 +1,7 @@
+"use client";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { useMyMedicalReports } from "@/lib/hooks/useMedicalReport";
 import { MedicalReportFilters } from "@/lib/query/query-keys";
-import React from "react";
 import ReportSkeleton from "./ReportSkeleton";
 import ReportCard from "./ReportCard";
 import { EmptyState } from "@/components/shared/PageState";

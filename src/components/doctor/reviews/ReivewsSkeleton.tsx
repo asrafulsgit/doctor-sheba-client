@@ -3,13 +3,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 const ReivewsSkeleton = () => {
   return (
     <div>
-      {/* Header */}
       <div className="space-y-2">
         <Skeleton className="h-6 w-32" />
         <Skeleton className="h-4 w-56" />
       </div>
 
-      {/* Stat cards */}
       <div className="mt-6 grid gap-4 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, i) => (
           <div
@@ -27,9 +25,7 @@ const ReivewsSkeleton = () => {
         ))}
       </div>
 
-      {/* Distribution + reviews */}
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
-        {/* Rating distribution */}
         <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <Skeleton className="h-5 w-40" />
           <div className="mt-4 space-y-3">
@@ -43,7 +39,6 @@ const ReivewsSkeleton = () => {
           </div>
         </section>
 
-        {/* All reviews */}
         <section className="rounded-2xl border border-border bg-card p-6 shadow-soft lg:col-span-2">
           <Skeleton className="h-5 w-28" />
           <ul className="mt-4 space-y-3">

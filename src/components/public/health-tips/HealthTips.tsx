@@ -1,4 +1,3 @@
-"use client";
 import { PublicPageHeader } from "../PublicPageHeader";
 import HealthTipGrid from "./HealthTipGrid";
 import HealthTipFilter from "./HealthTipFilter";

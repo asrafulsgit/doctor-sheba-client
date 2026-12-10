@@ -1,5 +1,4 @@
 import { IAppointment } from "@/types/appointment";
-import React from "react";
 import { Row } from "./Success";
 import { Calendar, Clock } from "lucide-react";
 import { format } from "date-fns";

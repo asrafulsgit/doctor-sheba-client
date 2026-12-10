@@ -1,5 +1,5 @@
 "use client";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { z } from "zod";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
@@ -19,7 +19,6 @@ import {
   useVerfiyEmailOTPVerification,
 } from "@/lib/hooks/useAuth";
 
-
 const otpSchema = z.object({
   otp: z.string().length(6, "Verification code must be 6 digits"),
 });
@@ -28,7 +27,7 @@ export type OtpFormValues = z.infer<typeof otpSchema>;
 const VerifyEmail = () => {
   const router = useRouter();
   const { getQuery } = useQueryManager();
-  const [resendIn, setResendIn] = React.useState(60);
+  const [resendIn, setResendIn] = useState(60);
   const email = getQuery("email");
   const form = useForm<OtpFormValues>({
     resolver: zodResolver(otpSchema),
@@ -37,7 +36,7 @@ const VerifyEmail = () => {
     },
   });
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (resendIn <= 0) return;
     const t = setTimeout(() => setResendIn((s) => s - 1), 1000);
     return () => clearTimeout(t);

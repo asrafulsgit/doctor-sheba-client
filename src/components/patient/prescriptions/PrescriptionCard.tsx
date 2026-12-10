@@ -1,6 +1,7 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { downloader } from "@/helpers/downloader";
-import { getDate } from "@/helpers/getDate"; 
+import { getDate } from "@/helpers/getDate";
 import { useDownloadPrescription } from "@/lib/hooks/usePrescription";
 import { IPrescription } from "@/types/prescription";
 import { Calendar, Download, Loader2, Pill } from "lucide-react";
@@ -44,8 +45,17 @@ const PrescriptionCard = ({
             {getDate(prescription.createdAt, "dd MMM yyyy")}
           </p>
         </div>
-        <Button size="icon" variant="outline" disabled={isPending} onClick={() => handleDownload(prescription.id)}>
-        {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> :<Download className="h-4 w-4" />}
+        <Button
+          size="icon"
+          variant="outline"
+          disabled={isPending}
+          onClick={() => handleDownload(prescription.id)}
+        >
+          {isPending ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Download className="h-4 w-4" />
+          )}
         </Button>
       </header>
       <div className="mt-4 divide-y divide-border rounded-lg border border-border">

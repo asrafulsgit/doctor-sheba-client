@@ -4,7 +4,7 @@ import { IHealthTipFilter } from "@/types/health-tips";
 import { PaymentReviewStatus, PaymentStatus, RefundStatus } from "@/types/payment";
 
 export const queryKeys = {
-  // ─── Auth ────────────────────────────────────────────────────────────────
+  // Auth
   auth: {
     all: ["auth"] as const,
     session: () => ["auth", "session"] as const,
@@ -12,7 +12,13 @@ export const queryKeys = {
     permissions: () => ["auth", "permissions"] as const,
   },
 
-  // ─── Doctors ─────────────────────────────────────────────────────────────
+  // users
+  users: {
+    all: ["users"] as const,
+    adminList: ["users", "admins"] as const,
+  },
+
+  // Doctors
   doctors: {
     all: ["doctors"] as const,
     lists: () => ["doctors", "list"] as const,
@@ -34,7 +40,7 @@ export const queryKeys = {
       ["doctors", "detail", id, "earnings", period] as const,
   },
 
-  // ─── Patients ─────────────────────────────────────────────────────────────
+  // Patients
   patients: {
     all: ["patients"] as const,
     lists: () => ["patients", "list"] as const,
@@ -51,7 +57,7 @@ export const queryKeys = {
       ["patients", "detail", id, "appointments"] as const,
   },
 
-  // ─── Appointments ─────────────────────────────────────────────────────────
+  // Appointments 
   appointments: {
     all: ["appointments"] as const,
     lists: () => ["appointments", "list"] as const,
@@ -69,7 +75,7 @@ export const queryKeys = {
     calendar: (doctorId: string, month: string) =>
       ["appointments", "calendar", doctorId, month] as const,
   },
-  // ─── medical reports ─────────────────────────────────────────────────────────
+  // Medical reports
   medicalReports: {
     all: ["MedicalReports"] as const,
     myMedicalReports: (filters: MedicalReportFilters) =>
@@ -88,11 +94,14 @@ export const queryKeys = {
     calendar: (doctorId: string, month: string) =>
       ["appointments", "calendar", doctorId, month] as const,
   },
+
+  // Appointment bookings
   bookings: {
     all: ["bookings"] as const,
     doctorSchedules: (id: string) => ["bookings", "schedules", id] as const,
   },
 
+  // Schedules
   schedules: {
     all: ["schedules"] as const,
     list: (filters: DoctorAvailableSchedulesFilters) =>
@@ -125,7 +134,7 @@ export const queryKeys = {
       ] as const,
   },
 
-  // ─── Prescriptions ────────────────────────────────────────────────────────
+  //  Prescriptions 
   prescriptions: {
     all: ["prescriptions"] as const,
     lists: () => ["prescriptions", "list"] as const,
@@ -139,6 +148,7 @@ export const queryKeys = {
       ["prescriptions", "appointment", appointmentId] as const,
   },
 
+  // dashboard meta data
   meta: {
     all: ["meta"] as const,
     patientMeta: ["meta", "patientMeta"] as const,
@@ -146,15 +156,7 @@ export const queryKeys = {
     adminMeta: ["meta", "adminMeta"] as const,
   },
 
-  // ─── Notifications ────────────────────────────────────────────────────────
-  notifications: {
-    all: ["notifications"] as const,
-    list: (userId: string) => ["notifications", userId] as const,
-    unreadCount: (userId: string) =>
-      ["notifications", userId, "unread-count"] as const,
-  },
-
-  // ─── Dashboard ────────────────────────────────────────────────────────────
+  // Dashboard
   dashboard: {
     all: ["dashboard"] as const,
     doctorSummary: (doctorId: string) =>
@@ -163,14 +165,14 @@ export const queryKeys = {
     revenue: (period: string) => ["dashboard", "revenue", period] as const,
   },
 
-  // ─── Specialties & Tags ───────────────────────────────────────────────────
+  // Specialties & Tags
   specialties: {
     all: ["specialties"] as const,
     list: () => ["specialties", "list"] as const,
     specialties: (filters : SpecialtyFilters) => ["specialties", "list",filters] as const,
   },
 
-  // ─── Health Tips ───────────────────────────────────────────────────
+  // Health Tips
   healthTips: {
     all: ["health-tips"] as const,
     list: (filters: IHealthTipFilter) =>
@@ -178,20 +180,14 @@ export const queryKeys = {
     detail: (slug: string) => ["health-tips", "detail", slug] as const,
   },
 
-  // ─── reviews ───────────────────────────────────────────────────
+  // reviews
   reviews: {
     all: ["reviews"] as const,
     myReviewlist: (filters: IReviewFilter) =>
       ["reviews", "my-reviews", "list", filters] as const,
   },
 
-  // ─── users ───────────────────────────────────────────────────
-  users: {
-    all: ["users"] as const,
-    adminList: ["users", "admins"] as const,
-  },
-
-  // ─── Payments ─────────────────────────────────────────────────────────────
+  // Payments
   payments: {
     all: ["payments"] as const,
     list: (filters: PaymentFilters) => ["payments", "list", filters] as const,
@@ -208,8 +204,6 @@ export const queryKeys = {
       ["payments", "paymentReviews", filters] as const,
   },
 } as const;
-
-// ─── Types (shared filter shapes) ────────────────────────────────────────────
 
 export interface RefundFilters {
   searchTerm?: string;

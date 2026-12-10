@@ -1,11 +1,11 @@
-import { bloodGroupLabels } from "@/constants/patient/data";
+import { bloodGroupLabels } from "@/constants/patient";
 import { getDate } from "@/helpers/getDate";
-import { SinglePatientRecord } from "@/lib/hooks/UseDoctor"; 
+import { SinglePatientRecord } from "@/lib/hooks/UseDoctor";
 import { Cake, Calendar, Mail, MapPin, Phone, User2 } from "lucide-react";
 import Image from "next/image";
 
 const PatientPersonalDetails = ({
-  patient
+  patient,
 }: {
   patient: SinglePatientRecord;
 }) => {
@@ -41,14 +41,18 @@ const PatientPersonalDetails = ({
             <Mail className="h-4 w-4" />
             {patient?.email}
           </p>
-          {patient?.contactNumber && <p className="flex items-center gap-2">
-            <Phone className="h-4 w-4" />
-            {patient?.contactNumber}
-          </p>}
-          {patient?.address && <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4" />
-            {patient?.address}
-          </p>}
+          {patient?.contactNumber && (
+            <p className="flex items-center gap-2">
+              <Phone className="h-4 w-4" />
+              {patient?.contactNumber}
+            </p>
+          )}
+          {patient?.address && (
+            <p className="flex items-center gap-2">
+              <MapPin className="h-4 w-4" />
+              {patient?.address}
+            </p>
+          )}
           <p className="flex items-center gap-2">
             <User2 className="h-4 w-4" />
             {patient.patientHealthData?.gender === "MALE" ? "Male" : "Female"}

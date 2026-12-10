@@ -18,7 +18,6 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { getDate } from "@/helpers/getDate"; 
 import { useCreatePrescription } from "@/lib/hooks/usePrescription";
-import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, X } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";

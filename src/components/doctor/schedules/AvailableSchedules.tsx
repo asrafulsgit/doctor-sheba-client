@@ -1,3 +1,4 @@
+"use client";
 import { getSchedulesByDay } from "@/helpers/getSchedulesByDay";
 import useQueryManager from "@/hooks/UseQueryManager";
 import {

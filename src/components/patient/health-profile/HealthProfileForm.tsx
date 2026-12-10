@@ -1,8 +1,7 @@
 "use client";
-import { HeartPulse, NotebookText, Stethoscope } from "lucide-react";
+import { HeartPulse,  Stethoscope } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 import { z } from "zod";
@@ -24,12 +23,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  BLOOD_GROUP_OPTIONS,
-  bloodGroupLabels,
-  GENDER_OPTIONS,
-  MARITAL_STATUS_OPTIONS,
-} from "@/constants/patient/data";
 import HealthProfileSkeleton from "./HealthProfileSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
 import {
@@ -39,6 +32,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { getDate } from "@/helpers/getDate";
 import { Calendar } from "@/components/ui/calendar";
+import { BLOOD_GROUP_OPTIONS, bloodGroupLabels, GENDER_OPTIONS, MARITAL_STATUS_OPTIONS } from "@/constants/patient";
 
 const healthProfileSchema = z.object({
   gender: z.enum(GENDER_OPTIONS, { error: "Gender is required" }),
@@ -161,7 +155,7 @@ const HealthProfileForm = () => {
       onSubmit={form.handleSubmit(onSubmit)}
       className="grid gap-6 lg:grid-cols-2"
     >
-      {/* Personal health -------------------------------------------------- */}
+      {/* Personal health */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
         <div className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-soft text-primary">
@@ -333,7 +327,7 @@ const HealthProfileForm = () => {
         </FieldGroup>
       </section>
 
-      {/* Medical history ---------------------------------------------------*/}
+      {/* Medical history*/}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
         <div className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-primary-soft text-primary">

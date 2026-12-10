@@ -1,7 +1,8 @@
+"use client";
+
 import useQueryManager from "@/hooks/UseQueryManager";
 import { useMyDoctors } from "@/lib/hooks/UseDoctor";
 import { IDoctorFilter } from "@/types/doctors";
-import React from "react";
 import { MyDoctorCardSkeleton } from "./MyDoctorCardSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
 import MyDoctorCard from "./MyDoctorCard";

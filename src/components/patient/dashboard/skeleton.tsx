@@ -1,19 +1,18 @@
-import { DashBoardHeaderSkeleton, StatsSkeleton } from "@/components/shared/SkeletonSet";
+import {
+  DashBoardHeaderSkeleton,
+  StatsSkeleton,
+} from "@/components/shared/SkeletonSet";
 
 export default function PatientDashboardSkeleton() {
   return (
     <div className="animate-pulse space-y-8 max-w-7xl">
-      {/* Header */}
       <DashBoardHeaderSkeleton />
 
-      {/* Stats */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatsSkeleton />
       </div>
 
-      {/* Main Grid */}
       <div className="grid gap-6 lg:grid-cols-3">
-        {/* Next Appointment */}
         <section className="rounded-2xl border border-border bg-card p-6 shadow-soft lg:col-span-2">
           <div className="flex items-center justify-between">
             <div className="h-5 w-40 rounded bg-muted" />
@@ -64,7 +63,6 @@ export default function PatientDashboardSkeleton() {
           </div>
         </section>
 
-        {/* Health Summary */}
         <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
           <div className="flex items-center justify-between">
             <div className="h-5 w-36 rounded bg-muted" />
@@ -92,7 +90,6 @@ export default function PatientDashboardSkeleton() {
         </section>
       </div>
 
-      {/* Recent Prescriptions */}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
         <div className="flex items-center justify-between">
           <div className="h-5 w-44 rounded bg-muted" />

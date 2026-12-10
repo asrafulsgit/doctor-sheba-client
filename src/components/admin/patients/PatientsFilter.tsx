@@ -11,7 +11,7 @@ import {
 import { useDebounce } from "@/hooks/useDebounce";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { Loader2, Search } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const PatientsFilter = () => {
   const { getQuery, setQuery, clearQuery } = useQueryManager();
@@ -57,7 +57,11 @@ const PatientsFilter = () => {
         </SelectContent>
       </Select>
 
-      <Button variant="outline" onClick={clearQuery} className="text-muted-foreground">
+      <Button
+        variant="outline"
+        onClick={clearQuery}
+        className="text-muted-foreground"
+      >
         Reset Filters
       </Button>
     </>

@@ -1,5 +1,4 @@
 import { Button } from "@/components/ui/button";
-import React from "react";
 import { SelectedSlot } from "./Booking";
 import { useBooking } from "@/lib/hooks/useAppointment";
 import { useRouter } from "next/navigation";
@@ -7,7 +6,6 @@ import { toast } from "sonner";
 import { format } from "date-fns";
 
 type BookingStep3Props = {
-  selectedDate: Date;
   doctorId: string;
   doctorName: string | null;
   doctorAppointmentFee: number | null;
@@ -15,7 +13,6 @@ type BookingStep3Props = {
   back: () => void;
 };
 const BookingStep3 = ({
-  selectedDate,
   doctorName,
   doctorId,
   doctorAppointmentFee,

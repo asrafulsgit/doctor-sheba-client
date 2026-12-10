@@ -1,7 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
 
-// Small helper so a "field" skeleton always looks the same:
-// a label-height bar + an input-height bar underneath.
 const FieldSkeleton = () => (
   <div className="space-y-1.5">
     <Skeleton className="h-4 w-24" />
@@ -19,7 +17,7 @@ const ToggleRowSkeleton = () => (
 const HealthProfileSkeleton = () => {
   return (
     <div className="grid gap-6 lg:grid-cols-2" aria-busy="true" aria-label="Loading health profile">
-      {/* Personal health -------------------------------------------------- */}
+      {/* Personal health*/}
       <section className="rounded-2xl border border-border bg-card p-6 shadow-soft">
         <div className="flex items-center gap-2">
           <Skeleton className="h-9 w-9 rounded-lg" />
@@ -54,7 +52,7 @@ const HealthProfileSkeleton = () => {
         </div>
       </section>
 
-      {/* Additional notes ---------------------------------------------------*/}
+      {/* Additional notes*/}
       <section className="lg:col-span-2 rounded-2xl border border-border bg-card p-6 shadow-soft">
         <div className="flex items-center gap-2">
           <Skeleton className="h-9 w-9 rounded-lg" />

@@ -18,7 +18,7 @@ const HealthTipGrid = () => {
   const meta = data?.meta;
 
   const isRedirecting = usePageGuard(meta, pagination);
-  if (isLoading) {
+  if (isLoading || isRedirecting) {
     return (
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         <HealthTipCardSkeleton rows={3} />

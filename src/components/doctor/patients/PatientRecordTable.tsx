@@ -10,10 +10,9 @@ import {
 } from "@/components/ui/table";
 import Image from "next/image";
 import Link from "next/link";
-import { bloodGroupLabels } from "@/constants/patient/data";
 import { Button } from "@/components/ui/button";
 import { Eye } from "lucide-react";
-import { PatientRecord, usePatientRecords } from "@/lib/hooks/UseDoctor";
+import { usePatientRecords } from "@/lib/hooks/UseDoctor";
 import { getDate } from "@/helpers/getDate";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { PatientFilters } from "@/lib/query/query-keys";
@@ -21,6 +20,7 @@ import RowSkeleton from "@/components/shared/SkeletonSet";
 import { EmptyState } from "@/components/shared/PageState";
 import Pager from "@/components/shared/Pagination";
 import { usePageGuard, usePagination } from "@/hooks/usePagination";
+import { bloodGroupLabels } from "@/constants/patient";
 
 const headers = [
   "PATIENT",

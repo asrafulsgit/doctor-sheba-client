@@ -23,7 +23,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { GENDER_OPTIONS } from "@/constants/patient/data";
+import { GENDER_OPTIONS } from "@/constants/patient";
 
 export const doctorFormSchema = z.object({
   name: z.string().trim().min(1, "Full name is required"),

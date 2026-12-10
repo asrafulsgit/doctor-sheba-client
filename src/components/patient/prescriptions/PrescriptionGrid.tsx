@@ -1,4 +1,5 @@
-import useQueryManager from "@/hooks/UseQueryManager"; 
+"use client";
+import useQueryManager from "@/hooks/UseQueryManager";
 import { PrescriptionFilters } from "@/lib/query/query-keys";
 import PrescriptionCardSkeleton from "./PrescriptionCardSkeleton";
 import PrescriptionCard from "./PrescriptionCard";

@@ -6,9 +6,6 @@ Frontend for DoctorSheba, a healthcare platform for finding doctors, booking app
 [![React](https://img.shields.io/badge/React-19.2.4-149eca?logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](#author--license)
-
-**Screenshots and demo:** TODO: add current home, doctor directory, and role dashboard screenshots. TODO: add the deployed demo URL.
 
 ## Table of Contents
 
@@ -22,16 +19,8 @@ Frontend for DoctorSheba, a healthcare platform for finding doctors, booking app
 - [API Integration Layer](#api-integration-layer)
 - [Authentication Flow](#authentication-flow-on-the-frontend)
 - [Feature Documentation](#feature-by-feature-documentation)
-- [Reusable Components](#reusable-components)
-- [Custom Hooks and Utilities](#custom-hooks--utilities)
-- [Forms and Validation](#forms--validation)
-- [UI/UX Details](#uiux-details)
-- [Performance and Best Practices](#performance--best-practices)
-- [Testing](#testing)
 - [Deployment Guide](#deployment-guide)
-- [Troubleshooting](#common-issues--troubleshooting)
-- [Possible Future Improvements](#possible-future-improvements)
-- [Author and License](#author--license)
+- [Author](#author)
 
 ## Project Overview
 
@@ -50,7 +39,7 @@ Implemented user-facing features include:
 
 The contact form validates its fields and shows a success toast in the browser. It does not call a backend endpoint in the current implementation.
 
-The backend is maintained separately. Use the [backend README](../doctor-sheba-sever/README.md) for backend setup and configuration; this README documents only the frontend and the backend endpoints it calls.
+The backend is maintained separately. Use the [backend README](https://github.com/asrafulsgit/doctor-sheba-server/blob/development/README.md) for backend setup and configuration; this README documents only the frontend and the backend endpoints it calls.
 
 ## Tech Stack
 
@@ -79,7 +68,7 @@ The backend is maintained separately. Use the [backend README](../doctor-sheba-s
 | ESLint 9 with Next.js configs | Linting through the `lint` script. |
 | TypeScript declaration packages (`@types/node`, `@types/react`, `@types/react-dom`, `@types/jsonwebtoken`) | Compile-time type information for the runtime libraries. |
 
-`@base-ui/react`, `@tanstack/react-query-devtools`, `next-themes`, and the package named `cn` are listed in `package.json` but are not imported by the frontend source. The app defines its own `cn()` utility with `clsx` and `tailwind-merge`. See [Possible Future Improvements](#possible-future-improvements) for the theme TODO.
+`@base-ui/react`, `@tanstack/react-query-devtools`, `next-themes`, and the package named `cn` are listed in `package.json` but are not imported by the frontend source. The app defines its own `cn()` utility with `clsx` and `tailwind-merge`.
 
 ## Application Architecture
 
@@ -161,7 +150,7 @@ Important boundaries:
 
 - Node.js **20.9.0 or later**, as required by the installed Next.js package.
 - npm, which is used by the checked-in `package-lock.json`.
-- A running DoctorSheba backend and its API base URL. Follow the [backend README](../doctor-sheba-sever/README.md) for backend setup.
+- A running DoctorSheba backend and its API base URL. Follow the [backend README](https://github.com/asrafulsgit/doctor-sheba-server/blob/development/README.md) for backend setup.
 
 ### Install and configure
 
@@ -232,7 +221,7 @@ The `Access` column describes the proxy implementation, which determines actual 
 | `/health-tips/[slug]` | `src/components/public/health-tips/HealthTipDetials.tsx` | Any authenticated role | Read a health-tip detail page. |
 | `/faq` | `src/components/public/faq/FAQ.tsx` | Open | Frequently asked questions. |
 | `/terms` | `src/components/public/terms/Terms.tsx` | Open | Terms content. |
-| `/privacy-policy` | `src/components/public/privacy/Privacy.tsx` | Open by default pass-through | Privacy policy content. The proxy's configured public path is `/privacy`, while this page is `/privacy-policy`; see TODOs below. |
+| `/privacy-policy` | `src/components/public/privacy/Privacy.tsx` | Open by default pass-through | Privacy policy content. The proxy's configured public path is `/privacy`, while this page is `/privacy-policy`; |
 | `/booking/[id]` | `src/components/patient/booking/Booking.tsx` | Any authenticated role | Choose a schedule and start appointment checkout for the doctor ID. |
 | `/payment/success` | `src/components/patient/payment/Success.tsx` | Any authenticated role | Show appointment/payment details and download the invoice after payment return. |
 | `/payment/cancel` | `src/components/patient/payment/Cancel.tsx` | Any authenticated role | Show appointment/payment details after checkout is cancelled. |
@@ -480,7 +469,7 @@ sequenceDiagram
 - **User flow:** (1) A new patient registers or an existing user opens login. (2) Login validates the form and sends credentials. (3) A 403 response triggers an OTP send and opens the verification page. (4) Forgot-password submits an email; the reset page reads `token` and optional `email` from its query string. (5) Logout clears the session and returns the user to login.
 - **Technical flow:** (1) Auth route pages mount the components under `src/components/auth`. (2) React Hook Form and Zod validate the input. (3) Components invoke hooks in `src/lib/hooks/useAuth.ts`, which call the credentialed API helper. (4) Backend sets or clears cookies. (5) `src/proxy.ts` verifies cookies and roles on protected page requests; the private shell loads `/user/me` and presents role-specific navigation.
 - **Files:** `src/app/auth/`, `src/components/auth/Login.tsx`, `src/components/auth/Register.tsx`, `src/components/auth/VerifyEmail.tsx`, `src/components/auth/ForgotPassword.tsx`, `src/components/auth/ResetPassword.tsx`, `src/lib/hooks/useAuth.ts`, `src/lib/hooks/useUser.ts`, `src/proxy.ts`, and `src/proxyHelpers/`.
-- **API endpoints:** `POST /api/v1/auth/login`, `POST /api/v1/user/create-patient`, `POST /api/v1/auth/verify-email/otp-send`, `POST /api/v1/auth/verify-email/otp-verification`, `POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password?token={token}`, `POST /api/v1/auth/change-password`, `POST /api/v1/auth/logout`, `GET /api/v1/user/me`, and proxy refresh `GET /api/v1/auth/refresh-token`. See the [backend README](../doctor-sheba-sever/README.md).
+- **API endpoints:** `POST /api/v1/auth/login`, `POST /api/v1/user/create-patient`, `POST /api/v1/auth/verify-email/otp-send`, `POST /api/v1/auth/verify-email/otp-verification`, `POST /api/v1/auth/forgot-password`, `POST /api/v1/auth/reset-password?token={token}`, `POST /api/v1/auth/change-password`, `POST /api/v1/auth/logout`, `GET /api/v1/user/me`, and proxy refresh `GET /api/v1/auth/refresh-token`. See the [backend README](https://github.com/asrafulsgit/doctor-sheba-server/blob/development/README.md).
 - **State:** Cookies hold the session; TanStack Query holds the current-user query; OTP countdown, field values, pending state, and the submitted confirmation state are local.
 - **Validation and states:** Email must be valid, OTP must be six characters, registration/reset passwords require at least eight characters with upper/lowercase, number, and special character, and reset passwords must match. Field errors are inline; API errors and success use toasts. Pending actions disable or relabel submit buttons.
 - **Implementation note:** The login component honors a same-origin `redirect` query value and otherwise navigates to `/`. The proxy sends already-authenticated visitors away from auth routes to their role home.
@@ -501,7 +490,7 @@ sequenceDiagram
 - **User flow:** (1) Open `/doctors`. (2) Type a name and select specialty, gender, or designation. (3) Move through result pages. (4) Choose View profile or Book on a doctor card.
 - **Technical flow:** (1) `SearchDoctors` debounces text for one second and writes `searchTerm` to the URL. (2) `FilterPanel` writes filter changes to URL search parameters. (3) `DoctorsGrid` reads the parameters and passes them to `useDoctors`. (4) Query results render as cards; API pagination metadata drives the pager and page guard.
 - **Files:** `src/components/public/doctors/Doctors.tsx`, `src/components/public/doctors/SearchDoctors.tsx`, `src/components/public/doctors/FilterPanel.tsx`, `src/components/public/doctors/DoctorsGrid.tsx`, `src/components/public/doctors/DoctorCard.tsx`, `src/components/shared/DoctorCard.tsx`, `src/components/shared/SpecialtyCard.tsx`, `src/hooks/UseQueryManager.tsx`, and `src/hooks/usePagination.tsx`.
-- **API endpoints:** `useDoctors` → `GET /api/v1/doctor`; filters are query parameters. `useSpecialties` → `GET /api/v1/specialties`. Doctor details use `useDoctorDetails` → `GET /api/v1/doctor/{id}`. See the API tables above and the [backend README](../doctor-sheba-sever/README.md).
+- **API endpoints:** `useDoctors` → `GET /api/v1/doctor`; filters are query parameters. `useSpecialties` → `GET /api/v1/specialties`. Doctor details use `useDoctorDetails` → `GET /api/v1/doctor/{id}`. See the API tables above and the [backend README](https://github.com/asrafulsgit/doctor-sheba-server/blob/development/README.md).
 - **State:** Search/filter/page values are URL state; results and loading/error status are TanStack Query state.
 - **Validation and states:** Search is debounced. A skeleton is shown while results load; API errors and no results use an empty-state message. Page values are constrained and corrected by `usePageGuard` when the requested page exceeds the available result pages.
 - **Implementation note:** The filters are shareable because they are encoded in the URL. Specialty values are displayed as titles and passed through the `specialty` query parameter.
@@ -587,103 +576,6 @@ sequenceDiagram
 - **Validation and states:** Doctor and admin creation forms use Zod validation. Tables show their loading/empty/error states and mutations show pending or toast feedback. Confirm dialog labels and disabled states prevent duplicate submissions while a mutation is in progress.
 - **Implementation note:** Route access allows `ADMIN` and `SUPER_ADMIN`; the backend must still authorize every management endpoint.
 
-## Reusable Components
-
-The application-specific shared components live in `src/components/shared`. The lower-level controls in `src/components/ui` provide buttons, fields, selects, dialogs, tables, sheets, calendars, toasts, and related primitives.
-
-| Component | Purpose | Props |
-| --- | --- | --- |
-| Internal `PageState`, exported `EmptyState` and `ErrorState` | Consistent empty/error page panel with optional action. | `title: string` required; `description?: string`, `actionLabel?: string`, `onAction?: () => void`, `icon?: LucideIcon`, `className?: string`. Exported variants share these props. |
-| `LoadingState` | Inline accessible spinner and label. | `label?: string`, default `"Loading"`. |
-| `Pager` (`Pagination.tsx`) | Pagination summary, page buttons, and page-size selector. | `meta?: PaginationMeta \| null`, `onPageChange(page)` and `onLimitChange(limit)` required; `className?`, `showSummary?` default `true`, `visiblePages?` default `3`, `limitOptions?` defaults to `[1, 2, 6, 10, 20, 50]`. |
-| `StatCard` | Metric card with icon, value, optional hint and trend. | `icon`, `label`, and `value` required; `hint?`, `trend?`, `tone?` default `"primary"`. |
-| `DashboardHeader` | Dashboard heading and optional action area. | `title` required; `description?`, `actions?: ReactNode`. |
-| `SectionHeading` | Marketing/content section heading. | `eyebrow` and `title` required; `description?`, `align?: "left" \| "center"` default `"left"`, `className?`. |
-| `DoctorCard` | Doctor summary with links to profile and booking. | `doctor: IDoctor` required. |
-| `SpecialtyCard` | Specialty icon/name linked to a filtered doctor directory. | `specialty: Specialty` required. |
-| `ConfirmDialog` | Async confirmation prompt with pending state. | `open`, `onOpenChange`, `title`, `onConfirm` required; `description?`, `confirmLabel?` default `"Confirm"`, `cancelLabel?` default `"Cancel"`. |
-| `FormDialog` | Form shell with async submit and pending state. | `open`, `onOpenChange`, `title`, `onSubmit`, `children` required; `description?`, `submitLabel?` default `"Save"`, `cancelLabel?` default `"Cancel"`, `maxWidthClass?` default `"sm:max-w-lg"`, `submitDisabled?`. |
-| `SkeletonSet` | Reusable list, card, or table loading placeholder. | `rows?` default `4`; `variant?: "list" \| "cards" \| "table"` default `"list"`. |
-| `Logo` | Brand mark and optional compact/hidden wordmark. | `compact?` default `false`, `isHidden?` default `false`, `className?`. |
-| `Reveal` | Animate an element once it enters the viewport. | `children` required; `className?`, `delay?` default `0`, `y?` default `16`, `as?: "div" \| "section"` default `"div"`. |
-| `Stagger`, `StaggerGroup`, `StaggerItem` | Animate children in sequence as a section enters view. | `children` required; `className?`; `Stagger` also accepts `step?`, default `0.07`. |
-| `AreaChartLinear` (`AreaChart.tsx`), `LineChartWithTooltip`, `PieChartWithTooltip` | Dashboard charts for values by label. | Each receives `chartProps` with `header: string`, `data: { label: string; value: T }[]`; `title?: string`. |
-| `HorizantalBar` | Horizontal rating distribution bars. | `rows` required with `"1star"` through `"5star"` number values; `format?: (value: number) => string`, default `String`; `className?`. |
-| `ChatBot` | Floating symptom-checker and doctor-suggestion panel. | No component props; it calls its own API hook and manages conversation state internally. |
-
-Example:
-
-```tsx
-<StatCard
-  icon={CalendarDays}
-  label="Upcoming"
-  value={upcomingCount}
-  hint="Next 7 days"
-  tone="primary"
-/>
-```
-
-## Custom Hooks & Utilities
-
-### Hooks
-
-| Hook | Inputs | Output and use |
-| --- | --- | --- |
-| `useQueryManager` (`src/hooks/UseQueryManager.tsx`) | None; reads the current App Router URL. | `getQuery`, `getAllQueries`, `setQuery`, `setQueries`, and `clearQuery`; keeps filters and search state in the URL. |
-| `usePagination` (`src/hooks/usePagination.tsx`) | Optional initial limit (default 10) and URL key names. | Current `page`/`limit`, setters for page/limit/filters; query values are clamped to positive values and limit to 100. |
-| `usePageGuard` (`src/hooks/usePagination.tsx`) | Pagination metadata and current page/replacer. | Detects out-of-range pages and replaces the URL page with the last page. |
-| `useDebounce` (`src/hooks/useDebounce.tsx`) | Value and delay (default 1000 ms). | A value updated after it stops changing for the delay. |
-| `CustomDialog`, `CustomAlertDialog` (`src/hooks/useDialog.tsx`) | Controlled open state, labels, and children. | Shared controlled dialog and alert-dialog views. |
-
-API hooks in `src/lib/hooks` wrap TanStack Query. Their domain and endpoint mapping is in [API Integration Layer](#api-integration-layer). The query hooks include `useMe`, patient/doctor/admin metadata and list/detail queries; mutation hooks create, update, delete, book, upload, download, and change statuses.
-
-### Helpers
-
-| File | Responsibility |
-| --- | --- |
-| `src/helpers/getDateSchedules.ts` | Selects schedules for a date for the booking flow. |
-| `src/helpers/getSchedulesByDay.ts` | Groups schedules by day. |
-| `src/helpers/getDate.ts` and `src/helpers/getDateSchedules.ts` | Date display and schedule date helpers. |
-| `src/helpers/getNav.ts` and `src/constants/nav-links.ts` | Role-aware workspace navigation. |
-| `src/helpers/formateBloodGroup.ts` | Formats blood-group values for display. |
-| `src/helpers/formatReference.ts` | Formats reference values used by the interface. |
-| `src/helpers/downloader.ts` | Creates browser downloads for blob responses. |
-| `src/lib/utils.ts` | Shared class-name utility and styling helpers. |
-
-## Forms & Validation
-
-Forms use React Hook Form with Zod schemas in their feature components. `zodResolver` connects schemas to form state; `Controller`, `Field`, `FieldError`, and `aria-invalid` render field-level feedback. Backend errors are shown with Sonner toasts or form root errors depending on the form.
-
-Some implemented rules:
-
-| Form | Rules visible in the frontend schema |
-| --- | --- |
-| Login | Email must be valid; password is required. |
-| Patient registration | Name is at least 3 characters; valid email; password is at least 8 characters and contains uppercase, lowercase, number, and special character. |
-| Email verification | OTP must contain 6 characters. |
-| Password reset | Password uses the registration complexity rule; confirmation must match. |
-| Contact | Name required and at most 120 characters; valid email at most 254 characters; message required and at most 1000 characters. |
-| Patient health profile | Gender, date of birth, blood group, height, weight, and marital status are required; height and weight must parse as numbers; health flags are booleans. |
-| Medical report upload | Report name required; file required, under 2 MB, and one of PDF, JPG, PNG, or WEBP. |
-| Doctor creation | Name, valid email, password, contact number, address, one or more specialties, workplace, designation, and qualification are validated. |
-| Prescription | Diagnosis required and at most 500 characters; at least one medication; each medication requires name, dosage, frequency, and duration. |
-| Doctor review | Rating from 1 to 5; review text from 5 to 1000 characters. |
-| Health-tip creation | Title, category, and content are required. |
-
-Schemas are feature-specific rather than centralized. Backend validation remains authoritative; frontend validation is for faster user feedback.
-
-## UI/UX Details
-
-- Tailwind CSS utilities and CSS variables in `src/app/globals.css` define spacing, colors, borders, radii, and chart/sidebar tokens.
-- Public layouts render navigation, a floating chat panel, and a footer. Private layouts show role-aware navigation, account identity, and a responsive mobile sheet menu. Auth pages use a separate split layout.
-- Loading views use skeleton components; empty and error views use shared page-state components or local equivalents.
-- Sonner is mounted once in `src/app/layout.tsx`; mutations and forms use success/error/loading toasts.
-- Lists and detail pages commonly show empty states; query failures surface an error message in page components or toasts.
-- Layouts use responsive Tailwind classes. Doctor cards, tables, dashboard columns, and navigation adjust for smaller screens.
-- `next.config.ts` allows remote images from HTTPS hosts. The doctor card uses `next/image` with lazy loading.
-- Framer Motion animates auth panels, booking steps, and reveal sections. Global CSS includes a reduced-motion media rule.
-- `.dark` design tokens exist in `globals.css`, but app-level activation is not wired; see TODOs.
-
 ## Performance & Best Practices
 
 Implemented behavior found in the code:
@@ -697,15 +589,11 @@ Implemented behavior found in the code:
 
 No explicit route-level dynamic imports, custom bundle-splitting setup, or memoization strategy for entire pages was found. Do not assume these are implemented.
 
-## Testing
-
-No test files or test script were found in the frontend inventory. `npm run lint` is the available automated check defined in `package.json`. A build can be produced with `npm run build`; this README update was checked against the source inventory and endpoint usages, but no test suite was run.
-
 ## Deployment Guide
 
 1. Configure the frontend environment variables before building. Use the production API host for `NEXT_PUBLIC_API_URL` and include `/api/v1`.
 2. Set `JWT_ACCESS_TOKEN_SECRET` and `JWT_REFRESH_TOKEN_SECRET` in the server environment to the matching backend signing values. Keep them server-only; do not rename them with the `NEXT_PUBLIC_` prefix.
-3. Configure the backend's allowed frontend origin to the deployed site and allow credentials, since the frontend uses cookies. See the [backend README](../doctor-sheba-sever/README.md).
+3. Configure the backend's allowed frontend origin to the deployed site and allow credentials, since the frontend uses cookies. See the [backend README](https://github.com/asrafulsgit/doctor-sheba-server/blob/development/README.md).
 4. Install and build:
 
    ```bash
@@ -719,34 +607,8 @@ No test files or test script were found in the frontend inventory. `npm run lint
    npm run start
    ```
 
-The repository contains no frontend Dockerfile or provider-specific deployment configuration. Deploy it to a host that supports a Node.js Next.js server. `NEXT_PUBLIC_API_URL` is embedded into the browser bundle during `next build`, so rebuild after changing it between environments. TODO: document the production host and DNS/SSL steps once the deployment target is confirmed.
+The repository contains no frontend Dockerfile or provider-specific deployment configuration. Deploy it to a host that supports a Node.js Next.js server. `NEXT_PUBLIC_API_URL` is embedded into the browser bundle during `next build`, so rebuild after changing it between environments.
 
-## Common Issues & Troubleshooting
+## Author
 
-| Symptom | Checks |
-| --- | --- |
-| App fails while importing API code | Confirm `NEXT_PUBLIC_API_URL` is present in the project-root environment file and includes the backend API prefix. Restart the dev server after editing environment values. |
-| API calls fail or return network errors | Confirm the backend is running, the base URL is reachable, and the URL does not duplicate or omit `/api/v1`. |
-| Login works but protected routes redirect | Confirm backend cookies are accepted for the frontend origin, the backend enables credentialed CORS, and both JWT verification secrets match backend signing secrets. |
-| Browser reports a CORS or cookie issue | Check backend `FRONTEND_URL`, credentialed CORS, HTTPS/SameSite settings for the deployed frontend/backend origins, and browser cookie policy. |
-| Protected route redirects to login after refresh | Confirm the refresh cookie is present, `/auth/refresh-token` is available, and `NEXT_PUBLIC_API_URL` is correct. |
-| Missing remote image error | Images must be HTTPS; `next.config.ts` allows HTTPS remote image hosts. |
-| Production server says no build exists | Run `npm run build` before `npm run start`. |
-| Node or install errors | Use Node.js 20.9.0 or later and reinstall with `npm ci` from the directory containing `package-lock.json`. |
-
-## Possible Future Improvements
-
-- Add screenshots and a deployed demo link.
-- Add frontend tests and a test script for auth, booking, query filtering, and role redirects.
-- Replace the generated `Create Next App` root metadata in `src/app/layout.tsx` with DoctorSheba title and description.
-- Connect the Contact form to a backend endpoint; it currently only validates and shows a local success toast.
-- **TODO: verify** whether dark mode is intended; `.dark` tokens exist and `next-themes` is installed, but no provider or theme switch is wired in the app tree.
-- **TODO: verify** whether `reportError(error)` in `src/lib/query/query-client.ts` is provided outside `src`; no local implementation was found.
-- **TODO: verify** whether the proxy's `/privacy` entry should match the implemented `/privacy-policy` page.
-- Complete notification UI/API behavior; query-key definitions exist, but no notification feature hook or page was found.
-- Add a custom not-found page if the `/not-found` navigation used by payment return components should have a branded screen.
-
-## Author & License
-
-- **Author:** Asraful, as listed in `package.json`.
-- **License metadata:** MIT, as listed in `package.json`. No root `LICENSE` file was found; **TODO: verify** the intended license text before distributing the repository.
+- **Author:** Asraful.

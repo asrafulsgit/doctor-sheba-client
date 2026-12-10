@@ -1,11 +1,11 @@
+"use client";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getDate } from "@/helpers/getDate";
 import { useJoinAppointment } from "@/lib/hooks/useAppointment";
 import { IAppointment } from "@/types/appointment";
 import { format } from "date-fns";
-import { ClipboardList, Clock, Video } from "lucide-react";
-import Link from "next/link";
+import { Clock, Video } from "lucide-react";
 import { toast } from "sonner";
 
 const TodaysAppointments = ({
@@ -21,15 +21,9 @@ const TodaysAppointments = ({
 
     const deadline = new Date(startTime.getTime() + 15 * 60 * 1000);
 
-    const formattedStartTime = format(
-      startTime,
-      "dd MMM yyyy, hh:mm a",
-    );
+    const formattedStartTime = format(startTime, "dd MMM yyyy, hh:mm a");
 
-    const formattedDeadline = format(
-      deadline,
-      "dd MMM yyyy, hh:mm a",
-    );
+    const formattedDeadline = format(deadline, "dd MMM yyyy, hh:mm a");
 
     if (now < startTime) {
       toast.error(
@@ -68,9 +62,7 @@ const TodaysAppointments = ({
 
       onError: (error: Error) => {
         meetingWindow.close();
-        toast.error(
-          error?.message || "Failed to join consultation.",
-        );
+        toast.error(error?.message || "Failed to join consultation.");
       },
     });
   };

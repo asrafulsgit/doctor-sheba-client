@@ -1,4 +1,4 @@
-import { IPayment, Payment } from "@/types/payment";
+import { Payment } from "@/types/payment";
 import { Row } from "./Success";
 import { StatusBadge } from "@/components/ui/badge";
 import { Wallet2 } from "lucide-react";
@@ -9,11 +9,17 @@ const PaymentDetailscard = ({ payment }: { payment: Payment }) => {
     <dl className="mt-4 space-y-3 text-sm">
       <Row
         label="Payment ID"
-        value={<span className="font-mono">{formatReference(payment.id,8)}</span>}
+        value={
+          <span className="font-mono">{formatReference(payment.id, 8)}</span>
+        }
       />
       <Row
         label="Transaction ID"
-        value={<span className="font-mono">{formatReference(payment.transactionId,12)}</span>}
+        value={
+          <span className="font-mono">
+            {formatReference(payment.transactionId, 12)}
+          </span>
+        }
       />
       <Row label="Status" value={<StatusBadge status={payment.status} />} />
       <Row

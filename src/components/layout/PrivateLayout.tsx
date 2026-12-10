@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 import { usePathname, useRouter } from "next/navigation";
 import { ReactNode, useState } from "react";
 import Link from "next/link";
-import { UserRole } from "@/types/user";
 import { Logo } from "../shared/Logo";
 import {
   Sheet,

@@ -1,5 +1,4 @@
-import { Button } from "@/components/ui/button";
-import { IDoctorSchedule } from "@/types/doctors";
+import { Button } from "@/components/ui/button"; 
 import { SelectedSlot } from "./Booking";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";

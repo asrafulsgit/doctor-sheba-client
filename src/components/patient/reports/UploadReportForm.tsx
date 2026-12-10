@@ -1,3 +1,4 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import {
   Field,
@@ -9,7 +10,6 @@ import { Input } from "@/components/ui/input";
 import { useUploadMedicalReport } from "@/lib/hooks/useMedicalReport";
 import { cn } from "@/lib/utils";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";

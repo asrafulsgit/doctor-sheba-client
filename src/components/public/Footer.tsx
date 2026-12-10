@@ -19,7 +19,6 @@ export function PublicFooter() {
             </p>
           </div>
 
-          {/* Platform */}
           <div>
             <h4 className="text-sm font-semibold text-foreground">Platform</h4>
 
@@ -34,7 +33,6 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Support */}
           <div>
             <h4 className="text-sm font-semibold text-foreground">Support</h4>
 
@@ -49,7 +47,6 @@ export function PublicFooter() {
             </ul>
           </div>
 
-          {/* Contact */}
           <div>
             <h4 className="text-sm font-semibold text-foreground">
               Get in touch

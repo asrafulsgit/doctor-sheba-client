@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { DOCTOR_DESIGNATIONS } from "@/constants/doctor/data";
+import { DOCTOR_DESIGNATIONS } from "@/constants/doctor";
 import { useDebounce } from "@/hooks/useDebounce";
 import useQueryManager from "@/hooks/UseQueryManager";
 import { useSpecialties } from "@/lib/hooks/UseSpecialty";

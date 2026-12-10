@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { GridProps, PublishTarget } from "./MyHealthTipsGrid";
+import { PublishTarget } from "./MyHealthTipsGrid";
 import { IHealthTip } from "@/types/health-tips";
 import { ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
 import { getDate } from "@/helpers/getDate";

@@ -7,8 +7,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { IPatient } from "@/types/patient";
-import { Payment, PaymentStatus } from "@/types/payment";
+import { Payment } from "@/types/payment";
 import { format } from "date-fns";
 import { EmptyState } from "@/components/shared/PageState";
 import RowSkeleton from "@/components/shared/SkeletonSet";

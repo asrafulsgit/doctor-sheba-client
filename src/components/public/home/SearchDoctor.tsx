@@ -10,7 +10,7 @@ import { useState } from "react";
 const SearchDoctor = () => {
   const router = useRouter();
   const [q, setQ] = useState("");
-  const { data, isLoading, isError, error } = useSpecialties({ limit: "5" });
+  const { data } = useSpecialties({ limit: "5" });
   const specialties = data?.data ?? [];
 
   const submitSearch = (e: React.FormEvent) => {

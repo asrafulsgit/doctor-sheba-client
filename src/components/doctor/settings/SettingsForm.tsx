@@ -1,3 +1,4 @@
+"use client";
 import ProfileFormSkeleton from "@/components/patient/settings/ProfileFormSkeleton";
 import { EmptyState } from "@/components/shared/PageState";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ import {
   FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { GENDER_OPTIONS } from "@/constants/patient/data";
+import { GENDER_OPTIONS } from "@/constants/patient";
 import { useDoctorProfile, useUpdateDoctor } from "@/lib/hooks/UseDoctor";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as LucideIcons from "lucide-react";
@@ -215,9 +216,8 @@ const SettingsForm = () => {
         toast.success("Profile updated");
         form.resetField("avatarFile");
       },
-      onError: (err: unknown) => {
-        const message =
-          err instanceof Error ? err.message : "Error while saving profile!";
+      onError: (err: any) => {
+        const message = err ? err.message : "Error while saving profile!";
         toast.error(message);
       },
     });
