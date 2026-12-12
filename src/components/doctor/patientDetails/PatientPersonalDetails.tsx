@@ -18,7 +18,7 @@ const PatientPersonalDetails = ({
         {patient?.profilePhoto ? (
           <Image
             src={patient.profilePhoto ?? ""}
-            alt="Profile"
+            alt={`${patient?.name ?? "Patient"} profile photo`}
             className="h-full w-full object-cover"
             width={80}
             height={80}

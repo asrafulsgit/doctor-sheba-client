@@ -15,7 +15,7 @@ const ReviewCard = ({review}: { review : IReview}) => {
             {review.patient.profilePhoto ? (
               <Image
                 src={review.patient.profilePhoto ?? ""}
-                alt="Profile"
+                alt={`${review.patient.name} profile photo`}
                 className="h-full w-full rounded-full object-cover"
                 width={40}
                 height={40}

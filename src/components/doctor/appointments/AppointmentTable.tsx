@@ -87,7 +87,7 @@ const AppointmentTable = () => {
                     {app.patient.profilePhoto ? (
                       <Image
                         src={app.patient.profilePhoto ?? ""}
-                        alt="Profile"
+                        alt={`${app.patient.name} profile photo`}
                         className="h-full w-full rounded-full object-cover"
                         width={40}
                         height={40}

@@ -9,21 +9,62 @@ import Testimonials from "@/components/public/home/Testimonials";
 import TrustedAndSafety from "@/components/public/home/TrustedAndSafety";
 import WhyDoctorSheba from "@/components/public/home/WhyDoctorSheba";
 import { getApplicationMetadata } from "@/lib/api/api-client";
+import {
+  createPageMetadata,
+  getSiteUrl,
+  serializeJsonLd,
+} from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Find Doctors & Book Care",
+  description:
+    "DoctorSheba helps people in Bangladesh find doctors, compare specialties, book appointments, and manage health records through one online healthcare platform.",
+  path: "/",
+});
 
 const page = async () => {
   const response = await getApplicationMetadata();
-  const metadata = response?.data ?? null;
+  const applicationMetadata = response?.data ?? null;
+  const siteUrl = getSiteUrl();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${siteUrl}/#organization`,
+        name: "DoctorSheba",
+        url: siteUrl,
+        logo: new URL("/android-chrome-512x512.png", siteUrl).toString(),
+        description:
+          "An online healthcare platform for doctor discovery, appointments, and patient care management.",
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${siteUrl}/#website`,
+        name: "DoctorSheba",
+        url: siteUrl,
+        inLanguage: "en-BD",
+        publisher: { "@id": `${siteUrl}/#organization` },
+      },
+    ],
+  };
 
   return (
     <>
-      <Hero metadata={metadata}/>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(structuredData),
+        }}
+      />
+      <Hero metadata={applicationMetadata}/>
       <FeaturedSpecialties />
       <FeaturedDoctors />
       <HowItWorks />
       <WhyDoctorSheba />
       <TrustedAndSafety />
       <Services />
-      <BecomeADoctor metadata={metadata}/>
+      <BecomeADoctor metadata={applicationMetadata}/>
       <Testimonials />
       <EmergencyCta />
     </>

@@ -258,7 +258,8 @@ const SettingsForm = () => {
                 {avatarPreview || currentAvatarUrl ? (
                   <img
                     src={avatarPreview ?? currentAvatarUrl ?? ""}
-                    alt="Profile"
+                    alt="Doctor profile photo"
+                    loading="lazy"
                     className="h-full w-full object-cover"
                   />
                 ) : (

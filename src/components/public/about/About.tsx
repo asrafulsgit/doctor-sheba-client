@@ -10,7 +10,7 @@ const About = () => {
         title="A clearer path between patients and doctors"
         description="DoctorSheba is designed for Bangladesh’s healthcare ecosystem, bringing doctor discovery and appointment management into one calm, accessible experience."
       />
-      <main className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="text-sm font-semibold uppercase tracking-wider text-primary">
@@ -62,7 +62,7 @@ const About = () => {
             make informed choices without unsupported claims.
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 };

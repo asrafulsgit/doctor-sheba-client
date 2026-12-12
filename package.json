@@ -6,9 +6,10 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --webpack",
+    "build": "node scripts/generate-seo-files.mjs && next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:generate": "node scripts/generate-seo-files.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",

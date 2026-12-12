@@ -22,7 +22,6 @@ import {
 import { usePageGuard, usePagination } from "@/hooks/usePagination";
 import useQueryManager from "@/hooks/UseQueryManager";
 import {
-  useDoctors,
   useDoctorsAdmin,
   useSuspendOrActivateDoctor,
 } from "@/lib/hooks/UseDoctor";
@@ -74,7 +73,7 @@ const DoctorRow = memo(function DoctorRow({
             {doctor.profilePhoto ? (
               <Image
                 src={doctor.profilePhoto}
-                alt="Profile"
+                alt={`${doctor.name} profile photo`}
                 className="h-full w-full rounded-full object-cover"
                 width={36}
                 height={36}
@@ -268,7 +267,7 @@ const DoctorRecordTable = () => {
         </Table>
       </div>
 
-      <ConfirmDialog
+      {!!suspendTarget && <ConfirmDialog
         open={!!suspendTarget}
         onOpenChange={(o) => !o && setSuspendTarget(null)}
         title="Suspend this doctor?"
@@ -279,7 +278,7 @@ const DoctorRecordTable = () => {
         }
         confirmLabel="Suspend"
         onConfirm={handleConfirmSuspend}
-      />
+      />}
 
       <Pager
         meta={meta}

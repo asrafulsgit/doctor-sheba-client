@@ -11,7 +11,7 @@ const PatientDetails = ({appointment} : {appointment : IAppointment}) => {
           {appointment?.patient.profilePhoto ? (
             <Image
               src={appointment.patient.profilePhoto ?? ""}
-              alt="Profile"
+              alt={`${appointment?.patient?.name ?? "Patient"} profile photo`}
               className="h-full w-full rounded-full object-cover"
               width={60}
               height={60}

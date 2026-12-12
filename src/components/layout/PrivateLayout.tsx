@@ -107,7 +107,7 @@ const PrivateLayout = ({ children }: { children: ReactNode }) => {
                 {user?.profilePhoto ? (
                   <Image
                     src={user.profilePhoto}
-                    alt="Profile"
+                    alt={`${user?.name ?? "Account"} profile photo`}
                     className="h-full w-full rounded-full object-cover"
                     width={36}
                     height={36}

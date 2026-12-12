@@ -25,7 +25,7 @@ const Doctors = () => {
         <SearchDoctors />
       </PublicPageHeader>
 
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
             <h2 className="text-lg sm:text-xl font-semibold text-foreground">
@@ -65,7 +65,7 @@ const Doctors = () => {
             <DoctorsGrid />
           </section>
         </div>
-      </main>
+      </div>
 
       <section className="mx-auto w-full max-w-7xl px-4 pt-8 sm:px-6 lg:px-8 mb-5">
         <div className="rounded-2xl border border-border bg-surface p-5 shadow-xs sm:p-7">

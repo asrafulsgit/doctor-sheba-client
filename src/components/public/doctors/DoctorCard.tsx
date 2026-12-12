@@ -72,7 +72,12 @@ export function DoctorCard({ doctor }: { doctor: IDoctor }) {
             className="h-6 rounded-sm px-2 text-[10px] sm:text-xs sm:h-8 sm:rounded-md sm:px-3"
             asChild
           >
-            <Link href={`/doctors/${doctor.id}`}>Profile</Link>
+            <Link
+              href={`/doctors/${doctor.id}`}
+              aria-label={`View ${doctor.name}'s profile`}
+            >
+              Profile
+            </Link>
           </Button>
 
           <Button

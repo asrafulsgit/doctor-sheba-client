@@ -76,7 +76,7 @@ const AppointmentItem = ({ appointment }: AppointmentItemProps) => {
             {appointment.doctor.profilePhoto ? (
               <Image
                 src={appointment.doctor.profilePhoto ?? ""}
-                alt="Profile"
+                alt={`${appointment.doctor?.name ?? "Doctor"} profile photo`}
                 className="h-full w-full rounded-xl object-cover border border-primary-soft"
                 width={48}
                 height={48}

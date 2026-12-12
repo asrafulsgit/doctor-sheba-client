@@ -139,7 +139,7 @@ const Booking = () => {
                 {doctor?.profilePhoto ? (
                   <Image
                     src={doctor.profilePhoto}
-                    alt="Profile"
+                    alt={`${doctor?.name ?? "Doctor"} profile photo`}
                     className="h-full w-full rounded-2xl object-cover"
                     width={48}
                     height={48}

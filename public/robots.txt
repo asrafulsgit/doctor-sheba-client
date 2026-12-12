@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /patient/
+Disallow: /doctor/
+Disallow: /admin/
+Disallow: /booking/
+Disallow: /payment/
+Disallow: /doctors/*$
+Disallow: /health-tips/*$
+
+Sitemap: http://localhost:3001/sitemap.xml

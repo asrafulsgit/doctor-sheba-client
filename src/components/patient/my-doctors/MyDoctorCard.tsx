@@ -19,7 +19,7 @@ const MyDoctorCard = ({ doctor }: { doctor: IDoctor }) => {
           {doctor.profilePhoto ? (
             <Image
               src={doctor.profilePhoto ?? ""}
-              alt="Profile"
+              alt={`${doctor.name} profile photo`}
               className="h-full w-full rounded-xl object-cover border border-primary-soft"
               width={48}
               height={48}

@@ -92,7 +92,7 @@ const PatientRecordTable = () => {
                       {patient.profilePhoto ? (
                         <Image
                           src={patient.profilePhoto ?? ""}
-                          alt="Profile"
+                          alt={`${patient.name} profile photo`}
                           className="h-full w-full rounded-full object-cover"
                           width={40}
                           height={40}

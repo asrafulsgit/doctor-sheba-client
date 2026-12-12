@@ -21,14 +21,14 @@ import Image from "next/image";
 
 function ArticleNotFound({ message }: { message?: string }) {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-24 text-center">
+    <div className="mx-auto max-w-3xl px-4 py-24 text-center">
       <h1 className="text-xl sm:text-2xl md:text-3xl font-semibold text-foreground">
         {message ?? "Health article not found"}
       </h1>
       <Button asChild className="mt-2 md:mt-5">
         <Link href="/health-tips">Browse health tips</Link>
       </Button>
-    </main>
+    </div>
   );
 }
 
@@ -54,7 +54,7 @@ const HealthTipDetails = () => {
     return <ArticleNotFound message={isError ? error.message : undefined} />;
   }
   return (
-    <main>
+    <div>
       <header className="border-b border-border bg-surface-muted">
         <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
           <Button asChild variant="ghost" className="-ml-3">
@@ -171,7 +171,7 @@ const HealthTipDetails = () => {
           </div>
         </div>
       )}
-    </main>
+    </div>
   );
 };
 

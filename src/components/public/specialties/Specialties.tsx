@@ -9,7 +9,7 @@ const Specialties = () => {
         title="Explore medical specialties"
         description="Start with the type of care you need, then compare doctors who practice in that specialty."
       />
-      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <SpecialtiesGrid />
         <section className="mt-14 border-l-2 border-primary bg-info p-6">
           <h2 className="text-xl font-semibold text-info-foreground">
@@ -21,7 +21,7 @@ const Specialties = () => {
             an online appointment.
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 };

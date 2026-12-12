@@ -46,7 +46,7 @@ const AppointmentActionMenu = ({ appointment }: AppointmentActionMenuProps) => {
                   {appointment?.doctor?.profilePhoto ? (
                     <Image
                       src={appointment.doctor.profilePhoto ?? ""}
-                      alt="Profile"
+                      alt={`${appointment?.doctor?.name ?? "Doctor"} profile photo`}
                       className="h-full w-full rounded-3xl object-cover"
                       width={48}
                       height={48}

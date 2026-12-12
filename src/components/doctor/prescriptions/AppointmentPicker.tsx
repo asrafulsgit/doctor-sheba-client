@@ -87,7 +87,7 @@ function PatientRow({
         {patient.profilePhoto ? (
           <Image
             src={patient.profilePhoto ?? ""}
-            alt="Profile"
+            alt={`${patient.name} profile photo`}
             className="h-full w-full rounded-2xl object-cover"
             width={40}
             height={40}

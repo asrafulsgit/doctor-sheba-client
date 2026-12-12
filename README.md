@@ -19,6 +19,7 @@ Frontend for DoctorSheba, a healthcare platform for finding doctors, booking app
 - [API Integration Layer](#api-integration-layer)
 - [Authentication Flow](#authentication-flow-on-the-frontend)
 - [Feature Documentation](#feature-by-feature-documentation)
+- [SEO](#seo)
 - [Deployment Guide](#deployment-guide)
 - [Author](#author)
 
@@ -588,6 +589,52 @@ Implemented behavior found in the code:
 - Motion components use viewport entry, and global CSS respects `prefers-reduced-motion`.
 
 No explicit route-level dynamic imports, custom bundle-splitting setup, or memoization strategy for entire pages was found. Do not assume these are implemented.
+
+## SEO
+
+DoctorSheba uses the Next.js App Router Metadata API for page titles, descriptions, canonical URLs, robots directives, Open Graph, and Twitter cards. `src/lib/seo.ts` provides `createPageMetadata()` for route pages. Public informational routes are indexable; sign-in, account, workspace, booking, payment, and proxy-protected detail routes are marked `noindex`. The root not-found page is also `noindex`.
+
+The root layout sets the English document language, viewport theme color, default metadata, manifest link, and a JavaScript-disabled message. The home page adds `Organization` and `WebSite` JSON-LD using only the DoctorSheba name and configured site URL. The FAQ page describes its displayed questions and answers with `FAQPage` JSON-LD. No ratings, reviews, contact details, or social profile links are added as structured data.
+
+### Configure the site URL
+
+Set `NEXT_PUBLIC_SITE_URL` in `.env.local` and in the production build environment. `.env.example` contains the production site URL as the starting value. This variable is used to build absolute canonical, social, sitemap, and robots URLs; update it if the deployment uses a different hostname. The variable is public configuration and must not contain secrets.
+
+### Add metadata to a page
+
+Keep the route page as a Server Component and render interactive components beneath it. For a static page, import the helper and export metadata:
+
+```tsx
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Page Title",
+  description: "A concise description based on the page's actual content.",
+  path: "/page-path",
+});
+```
+
+The helper appends `| DoctorSheba`, sets the canonical, and creates matching Open Graph and Twitter metadata. Add `noindex: true` for private or low-value routes. For dynamic routes, use `generateMetadata()` with the awaited route parameters and pass the concrete path. Dynamic doctor profiles and health-tip details currently require authentication in `src/proxyHelpers/matcher.ts`; they are marked `noindex` and are not included in the sitemap. Their metadata uses safe generic fallback text rather than a profile or article fetched on the server.
+
+### Robots and sitemap files
+
+`scripts/generate-seo-files.mjs` writes `public/robots.txt` and `public/sitemap.xml` using `NEXT_PUBLIC_SITE_URL`. Run it after changing the public static route list:
+
+```bash
+npm run seo:generate
+```
+
+`npm run build` runs this generator before the Next.js production build. The sitemap currently lists the public static routes only. It uses the generation date for `lastmod` because the frontend has no public content timestamp feed. Dynamic doctor and health-tip URLs are omitted because their frontend detail routes are login-gated; no public sitemap-fetch script is configured.
+
+### Social image, icons, and limitations
+
+- `public/og-image.png` is the default share image and is 1200 × 630 pixels.
+- `src/app/favicon.ico` is the only existing favicon and contains 16, 32, 48, and 256 pixel variants. The manifest reuses it. Add a 180 × 180 Apple touch icon and 192 × 192 / 512 × 512 PNG icons if platform-specific install icons are needed.
+- Doctor and health-tip directory data is fetched by client components, so their result content may not be present in the initial HTML. Doctor profiles and health-tip details currently require sign-in, so search engines cannot access them as public content.
+- To index dynamic doctor and health-tip pages, first make published detail routes publicly accessible, then render their content and metadata on the server or prerender them with revalidation. Add those public URLs to sitemap generation when an unauthenticated content source is available.
+- Next.js App Router handles route-level code splitting for Server Components. No extra dynamic imports were added; interactive client components continue to load with their routes.
+- Inter and Manrope use `next/font` with `display: swap`; Next.js self-hosts the generated font assets, so a browser preconnect is not needed. The production build must reach Google Fonts unless these fonts are moved to local font files.
+- After deployment, verify the domain in Google Search Console, submit `/sitemap.xml`, and inspect representative public URLs. Search Console ownership and submission are deployment tasks outside this repository.
 
 ## Deployment Guide
 

@@ -22,7 +22,7 @@ const TopDoctors = ({ doctors }: { doctors: IDoctor[] }) => {
               {d?.profilePhoto ? (
                 <Image
                   src={d.profilePhoto ?? ""}
-                  alt="Profile"
+                  alt={`${d?.name ?? "Doctor"} profile photo`}
                   className="h-full w-full rounded-2xl object-cover"
                   width={40}
                   height={40}
