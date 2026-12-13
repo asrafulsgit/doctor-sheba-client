@@ -9,4 +9,4 @@ Disallow: /payment/
 Disallow: /doctors/*$
 Disallow: /health-tips/*$
 
-Sitemap: https://www.doctorsheba.org/sitemap.xml
+Sitemap: https://doctorsheba.org/sitemap.xml
