@@ -7,8 +7,7 @@ import { IReview } from "@/types/review";
 import {
   useMutation,
   useQuery,
-  useQueryClient,
-  type UseQueryResult,
+  useQueryClient
 } from "@tanstack/react-query";
 
 export function useDoctorMetaData() {

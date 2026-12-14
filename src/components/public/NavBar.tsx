@@ -109,7 +109,7 @@ export function PublicNavBar() {
                 {!isLoading && user ? (
                   <Button asChild>
                     <Link href={ROLE_HOME[user.role as UserRole]}>
-                      Open Dashboard
+                      Dashboard
                     </Link>
                   </Button>
                 ) : (
